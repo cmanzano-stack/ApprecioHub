@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Apprecio Beat · Hub Comercial</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --red: #FA345E;
+  --lav: #B2A8E7;
+  --teal: #45C1AD;
+  --blk: #1B1B1B;
+  --wht: #FFFFFF;
+  --pink: #FFE6E8;
+  --grey: #F4F4F6;
+  --mid: #888;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--grey);
+  min-height: 100vh;
+  color: var(--blk);
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--blk);
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-squares {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+}
+
+.logo-sq {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.logo-name {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--wht);
+  letter-spacing: .5px;
+}
+
+.logo-name span { color: var(--red); }
+
+.header-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--blk);
+  padding: 48px 48px 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(250,52,94,.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: 30%;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(69,193,173,.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 24px; height: 2px;
+  background: var(--teal);
+  display: inline-block;
+}
+
+.hero-title {
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--wht);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.hero-title span { color: var(--red); }
+
+.hero-sub {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,.45);
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+/* ── NAV PILLS ── */
+.nav-pills {
+  background: var(--wht);
+  border-bottom: 1px solid #eee;
+  padding: 0 48px;
+  display: flex;
+  gap: 4px;
+  position: sticky;
+  top: 64px;
+  z-index: 90;
+}
+
+.nav-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mid);
+  padding: 14px 18px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-pill:hover { color: var(--blk); }
+.nav-pill.active { color: var(--red); border-bottom-color: var(--red); }
+
+/* ── MAIN CONTENT ── */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 48px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+/* ── SECTION ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.section-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.section-icon.red { background: var(--pink); }
+.section-icon.teal { background: #e0f7f4; }
+.section-icon.lav { background: #f0eeff; }
+
+.section-meta { display: flex; flex-direction: column; gap: 2px; }
+
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--mid);
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--blk);
+}
+
+.section-divider {
+  height: 1.5px;
+  background: linear-gradient(to right, #e5e5e5, transparent);
+  margin-bottom: 20px;
+}
+
+/* ── CARDS GRID ── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.cards-grid.trio {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--wht);
+  border-radius: 14px;
+  padding: 22px;
+  border: 1.5px solid #ebebeb;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-decoration: none;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+  cursor: pointer;
+}
+
+.card:hover {
+  border-color: var(--red);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(250,52,94,.1);
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-emoji { font-size: 24px; }
+
+.card-badge {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.card-badge.tool { background: var(--pink); color: var(--red); }
+.card-badge.manual { background: #f0eeff; color: #7b6dc7; }
+.card-badge.pres { background: #e0f7f4; color: #2e9e8a; }
+.card-badge.cap { background: var(--blk); color: var(--wht); }
+
+.card-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--blk);
+  line-height: 1.3;
+}
+
+.card-desc {
+  font-size: 11px;
+  font-weight: 500;
+  color: #888;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.card-cta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--teal);
+  margin-top: 4px;
+}
+
+.card-cta::after {
+  content: '→';
+  transition: transform .2s;
+}
+
+.card:hover .card-cta::after { transform: translateX(4px); }
+
+/* card variantes por color de acento */
+.card.lav:hover { border-color: var(--lav); box-shadow: 0 8px 24px rgba(178,168,231,.15); }
+.card.lav .card-cta { color: #9b8fd4; }
+.card.blk:hover { border-color: var(--blk); box-shadow: 0 8px 24px rgba(27,27,27,.1); }
+.card.blk .card-cta { color: var(--blk); }
+
+/* ── PRESENTACIÓN CARD (full width) ── */
+.pres-card {
+  background: var(--blk);
+  border-radius: 16px;
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  transition: border-color .2s, transform .2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.pres-card::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(250,52,94,.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.pres-card:hover {
+  border-color: var(--red);
+  transform: translateY(-2px);
+}
+
+.pres-card-left { display: flex; flex-direction: column; gap: 8px; z-index: 1; }
+
+.pres-card-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.pres-card-name {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--wht);
+}
+
+.pres-card-desc {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,.45);
+  max-width: 380px;
+  line-height: 1.6;
+}
+
+.pres-card-btn {
+  background: var(--red);
+  color: var(--wht);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 12px 24px;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  z-index: 1;
+  transition: opacity .2s;
+  text-decoration: none;
+}
+
+.pres-card-btn:hover { opacity: .88; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--blk);
+  padding: 20px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-copy {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,.25);
+}
+
+.footer-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.2);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-inner { animation: fadeUp .5s ease both; }
+.section { animation: fadeUp .5s ease both; }
+.section:nth-child(2) { animation-delay: .1s; }
+.section:nth-child(3) { animation-delay: .2s; }
+
+@media (max-width: 700px) {
+  header { padding: 0 20px; }
+  .hero { padding: 32px 20px 40px; }
+  .hero-title { font-size: 28px; }
+  main { padding: 32px 20px 60px; gap: 40px; }
+  .nav-pills { padding: 0 20px; }
+  .cards-grid, .cards-grid.trio { grid-template-columns: 1fr; }
+  .pres-card { flex-direction: column; align-items: flex-start; }
+  footer { padding: 20px; flex-direction: column; gap: 6px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-squares">
+      <div class="logo-sq" style="background:var(--red)"></div>
+      <div class="logo-sq" style="background:var(--red)"></div>
+      <div class="logo-sq" style="background:var(--red)"></div>
+      <div class="logo-sq" style="background:var(--lav)"></div>
+    </div>
+    <div class="logo-name">Apprecio <span>Beat</span></div>
+  </div>
+  <div class="header-tag">Hub Comercial</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Equipo Comercial · KAMs · BDMs</div>
+    <div class="hero-title">Todo lo que necesitás,<br><span>en un solo lugar.</span></div>
+    <div class="hero-sub">Herramientas, manuales y la presentación de capacitación disponibles para el equipo en todo momento.</div>
+  </div>
+</div>
+
+<!-- NAV PILLS -->
+<nav class="nav-pills">
+  <a class="nav-pill active" href="#herramientas">Herramientas</a>
+  <a class="nav-pill" href="#manuales">Manuales</a>
+  <a class="nav-pill" href="#capacitacion">Capacitación</a>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <!-- SECCIÓN 1: HERRAMIENTAS -->
+  <div class="section" id="herramientas">
+    <div class="section-header">
+      <div class="section-icon red">⚙️</div>
+      <div class="section-meta">
+        <div class="section-label">Sección 01</div>
+        <div class="section-title">Herramientas</div>
+      </div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="cards-grid">
+
+      <a class="card" href="https://cmanzano-stack.github.io/RoadmapGo/" target="_blank">
+        <div class="card-top">
+          <div class="card-emoji">🗺️</div>
+          <span class="card-badge tool">Herramienta</span>
+        </div>
+        <div class="card-name">Generador de Roadmap</div>
+        <div class="card-desc">Genera el plan de implementación personalizado por cliente. Define etapas, hitos y fechas clave automáticamente.</div>
+        <div class="card-cta">Abrir herramienta</div>
+      </a>
+
+      <a class="card" href="https://n8n.openip.cl/form/eef71d4d-eb09-41ad-9ac4-5f571aa0a91c" target="_blank">
+        <div class="card-top">
+          <div class="card-emoji">📊</div>
+          <span class="card-badge tool">Generador</span>
+        </div>
+        <div class="card-name">Presentación Apprecio Beat</div>
+        <div class="card-desc">Genera el deck D14, D30 y D90 personalizado por cliente en minutos, listo para presentar.</div>
+        <div class="card-cta">Abrir herramienta</div>
+      </a>
+
+      <a class="card" href="https://cmanzano-stack.github.io/calculadoraclientes/" target="_blank">
+        <div class="card-top">
+          <div class="card-emoji">🧮</div>
+          <span class="card-badge tool">Herramienta</span>
+        </div>
+        <div class="card-name">Calculadora de Incentivos</div>
+        <div class="card-desc">Calcula el impacto económico del programa. Úsala en reunión para anclar el valor con números reales.</div>
+        <div class="card-cta">Abrir herramienta</div>
+      </a>
+
+      <a class="card" href="https://cmanzano-stack.github.io/AccionesApprecioBeat/" target="_blank">
+        <div class="card-top">
+          <div class="card-emoji">⚡</div>
+          <span class="card-badge tool">Generador</span>
+        </div>
+        <div class="card-name">Generador de Acciones Beat</div>
+        <div class="card-desc">Genera acciones concretas para cada etapa del onboarding según el perfil del cliente.</div>
+        <div class="card-cta">Abrir herramienta</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- SECCIÓN 2: MANUALES -->
+  <div class="section" id="manuales">
+    <div class="section-header">
+      <div class="section-icon lav">📋</div>
+      <div class="section-meta">
+        <div class="section-label">Sección 02</div>
+        <div class="section-title">Manuales</div>
+      </div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="cards-grid trio">
+
+      <a class="card lav" href="https://drive.google.com/file/d/1j6oaLokGfKXZdJXQQdsjMn0HGdIP91Wf/view?usp=drive_link" target="_blank">
+        <div class="card-top">
+          <div class="card-emoji">🗺️</div>
+          <span class="card-badge manual">Manual</span>
+        </div>
+        <div class="card-name">Manual Generador de Roadmap</div>
+        <div class="card-desc">Paso a paso para usar el generador y configurar el plan de cada cliente.</div>
+        <div class="card-cta">Ver manual</div>
+      </a>
+
+      <a class="card lav" href="https://drive.google.com/file/d/1ojmZK_tNbJFUjOYce0J0ywmeD3sZ0amL/view?usp=drive_link" target="_blank">
+        <div class="card-top">
+          <div class="card-emoji">📊</div>
+          <span class="card-badge manual">Manual</span>
+        </div>
+        <div class="card-name">Manual Presentación Beat</div>
+        <div class="card-desc">Instrucciones para generar y personalizar el deck D14, D30 y D90 por cliente.</div>
+        <div class="card-cta">Ver manual</div>
+      </a>
+
+      <a class="card lav" href="https://drive.google.com/file/d/1H1c2V-00TlCgWrtAfufxiiwLqnxwwFGu/view?usp=drive_link" target="_blank">
+        <div class="card-top">
+          <div class="card-emoji">🧮</div>
+          <span class="card-badge manual">Manual</span>
+        </div>
+        <div class="card-name">Manual Calculadora</div>
+        <div class="card-desc">Cómo ingresar los datos del cliente y leer los resultados en la calculadora de incentivos.</div>
+        <div class="card-cta">Ver manual</div>
+      </a>
+
+      <a class="card lav" href="https://drive.google.com/file/d/1blfdYBcRQ4YCnLkPyVQk3z-x3vDbtKmv/view?usp=drive_link" target="_blank">
+        <div class="card-top">
+          <div class="card-emoji">⚡</div>
+          <span class="card-badge manual">Manual</span>
+        </div>
+        <div class="card-name">Manual Generador de Acciones</div>
+        <div class="card-desc">Guía para definir acciones por etapa usando el generador según el perfil de cada cliente.</div>
+        <div class="card-cta">Ver manual</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- SECCIÓN 3: CAPACITACIÓN -->
+  <div class="section" id="capacitacion">
+    <div class="section-header">
+      <div class="section-icon teal">🎓</div>
+      <div class="section-meta">
+        <div class="section-label">Sección 03</div>
+        <div class="section-title">Capacitación</div>
+      </div>
+    </div>
+    <div class="section-divider"></div>
+
+    <a class="pres-card" href="./apprecio-beat-capacitacion.html" target="_blank">
+      <div class="pres-card-left">
+        <div class="pres-card-eyebrow">Capacitación 3 · KAMs y BDMs</div>
+        <div class="pres-card-name">Apprecio Beat · D14, D30 y D90</div>
+        <div class="pres-card-desc">Presentación interna de capacitación sobre la metodología de onboarding. Incluye el problema real, el mecanismo de cambio, cada fase en detalle, preguntas frecuentes y recursos.</div>
+      </div>
+      <a class="pres-card-btn" href="./apprecio-beat-capacitacion.html" target="_blank">Ver presentación →</a>
+    </a>
+
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">Apprecio Beat · Hub Comercial interno</div>
+  <div class="footer-tag">Solo para uso del equipo</div>
+</footer>
+
+<script>
+// Nav pill activa según scroll
+const sections = document.querySelectorAll('.section');
+const pills = document.querySelectorAll('.nav-pill');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      pills.forEach(p => p.classList.remove('active'));
+      const active = document.querySelector(`.nav-pill[href="#${id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(s => observer.observe(s));
+
+// Smooth scroll para pills
+pills.forEach(pill => {
+  pill.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(pill.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+</body>
+</html>
