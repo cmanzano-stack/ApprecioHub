@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Apprecio Beat · Capacitación Comercial</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--red:#FA345E;--lav:#B2A8E7;--blk:#1B1B1B;--teal:#45C1AD;--wht:#FFFFFF;--pink:#FFE6E8;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Montserrat',sans-serif;position:fixed;top:0;left:0;width:100vw;height:100vh;overflow:hidden;background:#ddd;}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--red);z-index:1000;transition:width .4s ease;}
+#slides{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;overflow:hidden;}
+.slide{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;background:var(--wht);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:52px 64px;opacity:0;transform:translateX(60px);transition:opacity .42s ease,transform .42s ease;pointer-events:none;}
+.slide.active{opacity:1;transform:translateX(0);pointer-events:all;}
+.slide.exit{opacity:0;transform:translateX(-60px);}
+.inner{width:100%;max-width:820px;margin:0 auto;display:flex;flex-direction:column;}
+.orn{position:absolute;display:flex;flex-wrap:wrap;}
+.sq{width:22px;height:22px;}
+.orn.tl{top:0;left:0;flex-direction:column;}
+.orn.br{bottom:0;right:0;flex-direction:column;align-items:flex-end;}
+.orn.tr{top:0;right:0;}
+.orn.bl{bottom:0;left:0;}
+#home{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:200;background:var(--wht);border:2px solid #e5e5e5;border-radius:20px;padding:5px 14px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:#888;cursor:pointer;display:none;align-items:center;gap:6px;transition:border-color .2s,color .2s;}
+#home:hover{border-color:var(--red);color:var(--red);}
+#home.on{display:flex;}
+.anim{opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .4s ease;}
+.slide.active .anim{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.08s;}.d2{transition-delay:.18s;}.d3{transition-delay:.28s;}.d4{transition-delay:.38s;}.d5{transition-delay:.48s;}
+.lbl{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+.lbl::before{content:'';width:26px;height:2px;background:var(--red);display:inline-block;}
+.ttl{font-size:38px;font-weight:900;color:var(--blk);line-height:1.15;margin-bottom:22px;}
+.ttl span{color:var(--red);}
+.ttl span.sp-teal{color:var(--teal);}
+#dots{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:100;}
+.dot{width:7px;height:7px;border-radius:50%;background:#ccc;cursor:pointer;transition:background .3s,transform .3s;}
+.dot.on{background:var(--red);transform:scale(1.4);}
+.arr{position:fixed;top:50%;transform:translateY(-50%);background:var(--wht);border:2px solid #eee;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:100;font-size:16px;color:var(--blk);transition:border-color .2s,color .2s;}
+.arr:hover{border-color:var(--red);color:var(--red);}
+#pv{left:16px;}#nx{right:16px;}
+#ct{position:fixed;bottom:22px;right:64px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;color:#bbb;z-index:100;}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--teal);margin-bottom:16px;}
+.ctitle{font-size:52px;font-weight:900;color:var(--blk);line-height:1.1;margin-bottom:8px;}
+.ctitle span{color:var(--red);}
+.cline{width:52px;height:3px;background:var(--red);margin-bottom:20px;}
+.cmeta{display:flex;gap:36px;}
+.cmi{display:flex;flex-direction:column;gap:3px;}
+.ml{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#bbb;}
+.mv{font-size:14px;font-weight:700;color:var(--blk);}
+.ag{display:flex;flex-direction:column;gap:7px;}
+.ai{display:flex;align-items:center;gap:16px;padding:11px 16px;border-radius:10px;border:1.5px solid #f0f0f0;cursor:pointer;transition:border-color .2s,background .2s;}
+.ai:hover{border-color:var(--red);background:#fff8f9;}
+.an{font-size:11px;font-weight:800;color:var(--red);min-width:22px;letter-spacing:1px;}
+.at{font-size:13px;font-weight:700;color:var(--blk);flex:1;}
+.ati{font-size:11px;font-weight:600;color:#aaa;white-space:nowrap;}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px;}
+.tc{padding:15px 17px;border-radius:10px;background:#fff5f7;border-left:4px solid var(--red);}
+.tc.lav{background:#f5f3ff;border-left-color:var(--lav);}
+.tc.teal{background:#f0faf9;border-left-color:var(--teal);}
+.tc.blk{background:#fafafa;border-left-color:var(--blk);}
+.tc h4{font-size:13px;font-weight:800;color:var(--blk);margin-bottom:4px;}
+.tc p{font-size:11px;font-weight:400;color:#555;line-height:1.5;}
+.cbox{background:var(--blk);border-radius:10px;padding:14px 20px;display:flex;align-items:center;gap:14px;}
+.ctag{font-size:10px;font-weight:700;color:var(--teal);white-space:nowrap;letter-spacing:1px;}
+.cbox p{font-size:12px;font-weight:500;color:var(--wht);line-height:1.5;}
+.cbox p span{color:var(--red);font-weight:800;}
+.cbox p span.sp-teal{color:var(--teal);}
+.meto-wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:16px;}
+.meto-card{border-radius:14px;padding:22px 18px;display:flex;flex-direction:column;gap:10px;}
+.meto-card.m14{background:var(--pink);border-top:4px solid var(--lav);}
+.meto-card.m30{background:#f0faf9;border-top:4px solid var(--teal);}
+.meto-card.m90{background:#fff5f7;border-top:4px solid var(--red);}
+.meto-tag{font-size:11px;font-weight:800;padding:4px 12px;border-radius:20px;display:inline-block;width:fit-content;}
+.meto-card.m14 .meto-tag{background:var(--lav);color:var(--wht);}
+.meto-card.m30 .meto-tag{background:var(--teal);color:var(--wht);}
+.meto-card.m90 .meto-tag{background:var(--red);color:var(--wht);}
+.meto-title{font-size:15px;font-weight:900;color:var(--blk);}
+.meto-desc{font-size:11px;font-weight:500;color:#555;line-height:1.6;}
+.meto-goal{font-size:12px;font-weight:700;color:var(--blk);padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.04);}
+.phase-header{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.phase-tag{font-size:11px;font-weight:800;padding:5px 14px;border-radius:20px;}
+.phase-tag.t14{background:var(--lav);color:var(--wht);}
+.phase-tag.t30{background:var(--teal);color:var(--wht);}
+.phase-tag.t90{background:var(--red);color:var(--wht);}
+.phase-ttl{font-size:24px;font-weight:900;color:var(--blk);}
+.phase-ttl span{color:var(--red);}
+.phase-box{border-radius:12px;padding:14px 18px;margin-bottom:12px;}
+.phase-box.lav{background:#f5f3ff;border-left:3px solid var(--lav);}
+.phase-box.teal{background:#f0faf9;border-left:3px solid var(--teal);}
+.phase-box.red{background:#fff5f7;border-left:3px solid var(--red);}
+.phase-box-lbl{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.phase-box.lav .phase-box-lbl{color:var(--lav);}
+.phase-box.teal .phase-box-lbl{color:var(--teal);}
+.phase-box.red .phase-box-lbl{color:var(--red);}
+.phase-box p{font-size:13px;font-weight:500;color:#444;line-height:1.6;}
+.kpi-section{background:#fafafa;border-radius:12px;padding:14px 18px;border:1.5px solid #f0f0f0;}
+.kpi-section-lbl{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#aaa;margin-bottom:10px;}
+.kpi-pills{display:flex;flex-wrap:wrap;gap:7px;}
+.kpi-pill{font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;background:var(--wht);border:1.5px solid #e5e5e5;color:#555;}
+.kpi-pill.red{border-color:rgba(250,52,94,.25);background:var(--pink);color:var(--red);}
+.kpi-pill.lav{border-color:rgba(178,168,231,.3);background:#f5f3ff;color:#7b6dc7;}
+.kpi-pill.teal{border-color:rgba(69,193,173,.3);background:#f0faf9;color:#2e9e8a;}
+.kpi-note{font-size:10px;font-weight:500;color:#bbb;margin-top:8px;}
+.obj-list{display:flex;flex-direction:column;gap:8px;}
+.obj{border-radius:11px;overflow:hidden;border:1.5px solid #f0f0f0;}
+.obj-q{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:#fafafa;}
+.obj-q.red{border-left:3px solid var(--red);}
+.obj-q.lav{border-left:3px solid var(--lav);}
+.obj-q.teal{border-left:3px solid var(--teal);}
+.obj-q.blk{border-left:3px solid #888;}
+.obj-q.pink{border-left:3px solid #f4a;}
+.obj-q.grey{border-left:3px solid #ccc;}
+.obj-label{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;padding-top:1px;}
+.obj-q.red .obj-label{color:var(--red);}
+.obj-q.lav .obj-label{color:var(--lav);}
+.obj-q.teal .obj-label{color:var(--teal);}
+.obj-q.blk .obj-label{color:#888;}
+.obj-q.pink .obj-label{color:#e06;}
+.obj-q.grey .obj-label{color:#aaa;}
+.obj-question{font-size:12px;font-weight:700;color:var(--blk);flex:1;}
+.obj-answer{font-size:11px;font-weight:500;color:#555;line-height:1.6;padding:10px 16px 12px 28px;background:var(--wht);border-top:1px solid #f0f0f0;}
+.obj-answer strong{color:var(--blk);}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.res-card{border-radius:12px;padding:18px;border:2px solid #f0f0f0;display:flex;flex-direction:column;gap:7px;text-decoration:none;transition:border-color .2s,transform .2s;cursor:pointer;}
+.res-card:hover{border-color:var(--red);transform:translateY(-2px);}
+.res-icon{font-size:22px;}
+.res-label{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--red);}
+.res-name{font-size:14px;font-weight:800;color:var(--blk);}
+.res-desc{font-size:11px;font-weight:500;color:#888;line-height:1.5;}
+.res-links{display:flex;align-items:center;gap:12px;margin-top:2px;flex-wrap:wrap;}
+.res-link-btn{font-size:10px;font-weight:700;color:var(--teal);text-decoration:none;padding:3px 10px;border-radius:12px;border:1.5px solid rgba(69,193,173,.3);background:#f0faf9;transition:background .2s,border-color .2s;}
+.res-link-btn:hover{background:rgba(69,193,173,.15);border-color:var(--teal);}
+.res-link-btn.manual{font-size:10px;font-weight:700;color:#7b6dc7;text-decoration:none;padding:3px 10px;border-radius:12px;border:1.5px solid rgba(178,168,231,.35);background:#f5f3ff;transition:background .2s,border-color .2s;}
+.res-link-btn.manual:hover{background:rgba(178,168,231,.2);border-color:var(--lav);}
+.close-card{background:var(--blk);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:14px;}
+.close-name{font-size:24px;font-weight:900;color:var(--wht);}
+.close-role{font-size:12px;font-weight:600;color:rgba(255,255,255,.45);}
+.close-line{width:36px;height:2px;background:var(--red);}
+.close-contacts{display:flex;gap:24px;}
+.cl{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);}
+.cv{font-size:12px;font-weight:600;color:var(--teal);}
+.pp-item{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:12px;border:1.5px solid #f0f0f0;}
+.pp-item.done{background:#fafafa;}
+.pp-item.active-now{border:2px solid var(--red);background:var(--pink);}
+.pp-item.pending{opacity:.65;}
+.pp-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.pp-item.done .pp-dot{background:#bbb;}
+.pp-item.active-now .pp-dot{background:var(--red);}
+.pp-item.pending .pp-dot{background:#ddd;}
+.pp-tag{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;min-width:140px;flex-shrink:0;}
+.pp-item.done .pp-tag{color:#bbb;}
+.pp-item.active-now .pp-tag{color:var(--red);}
+.pp-item.pending .pp-tag{color:#ccc;}
+.pp-title{font-size:14px;font-weight:700;flex:1;}
+.pp-item.done .pp-title{color:#888;}
+.pp-item.active-now .pp-title{color:var(--blk);}
+.pp-item.pending .pp-title{color:#aaa;}
+.pp-badge{font-size:11px;font-weight:600;white-space:nowrap;text-align:right;}
+.pp-item.done .pp-badge{color:#aaa;}
+.pp-item.active-now .pp-badge{color:var(--red);}
+.pp-item.pending .pp-badge{color:#ccc;}
+
+/* ZOOM CONTROLS */
+#zoom-ctrl{position:fixed;bottom:22px;left:64px;display:flex;align-items:center;gap:6px;z-index:200;}
+.zoom-btn{width:28px;height:28px;border-radius:50%;border:1.5px solid #e5e5e5;background:var(--wht);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--blk);transition:border-color .2s,color .2s;font-family:'Montserrat',sans-serif;}
+.zoom-btn:hover{border-color:var(--red);color:var(--red);}
+#zoom-val{font-size:10px;font-weight:700;color:#bbb;min-width:32px;text-align:center;}
+
+/* AGENDA MINI PANEL */
+#agenda-panel{position:fixed;top:50%;right:16px;transform:translateY(-50%);background:var(--wht);border:1.5px solid #eee;border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;gap:4px;z-index:200;box-shadow:0 4px 20px rgba(0,0,0,.08);opacity:0;pointer-events:none;transition:opacity .3s;}
+#agenda-panel.visible{opacity:1;pointer-events:all;}
+.ap-item{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;cursor:pointer;transition:background .2s;}
+.ap-item:hover{background:#f9f9f9;}
+.ap-item.ap-active{background:var(--pink);}
+.ap-num{font-size:9px;font-weight:800;color:#ccc;min-width:16px;}
+.ap-item.ap-active .ap-num{color:var(--red);}
+.ap-label{font-size:10px;font-weight:600;color:#aaa;white-space:nowrap;}
+.ap-item.ap-active .ap-label{color:var(--blk);}
+.ap-dot{width:5px;height:5px;border-radius:50%;background:#e5e5e5;flex-shrink:0;}
+.ap-item.ap-active .ap-dot{background:var(--red);}
+
+/* QUIZ MODAL */
+#quiz-overlay{position:fixed;inset:0;background:rgba(27,27,27,.7);backdrop-filter:blur(4px);z-index:500;display:none;align-items:center;justify-content:center;}
+#quiz-overlay.open{display:flex;}
+#quiz-box{background:var(--wht);border-radius:20px;padding:36px 40px;width:540px;max-width:90vw;max-height:88vh;overflow-y:auto;position:relative;}
+.quiz-header{margin-bottom:24px;}
+.quiz-eyebrow{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.quiz-eyebrow::before{content:'';width:20px;height:2px;background:var(--red);display:inline-block;}
+.quiz-title{font-size:22px;font-weight:900;color:var(--blk);line-height:1.2;}
+.quiz-prog{display:flex;gap:4px;margin-bottom:28px;}
+.quiz-prog-bar{height:3px;border-radius:2px;flex:1;background:#f0f0f0;transition:background .3s;}
+.quiz-prog-bar.done{background:var(--red);}
+.quiz-prog-bar.active{background:var(--lav);}
+.quiz-q{display:none;flex-direction:column;gap:14px;}
+.quiz-q.active{display:flex;}
+.quiz-q-num{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lav);}
+.quiz-q-text{font-size:15px;font-weight:800;color:var(--blk);line-height:1.4;}
+.quiz-options{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{padding:11px 16px;border-radius:10px;border:1.5px solid #f0f0f0;font-size:13px;font-weight:600;color:#555;cursor:pointer;transition:border-color .2s,background .2s,color .2s;text-align:left;background:var(--wht);font-family:'Montserrat',sans-serif;}
+.quiz-opt:hover{border-color:var(--lav);background:#f5f3ff;color:var(--blk);}
+.quiz-opt.selected{border-color:var(--red);background:var(--pink);color:var(--blk);}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;}
+.quiz-btn{padding:10px 22px;border-radius:10px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:800;cursor:pointer;transition:opacity .2s;}
+.quiz-btn.primary{background:var(--red);color:var(--wht);border:none;}
+.quiz-btn.primary:hover{opacity:.85;}
+.quiz-btn.secondary{background:transparent;color:#aaa;border:1.5px solid #eee;}
+.quiz-btn.secondary:hover{border-color:#ccc;color:#666;}
+.quiz-btn:disabled{opacity:.35;cursor:not-allowed;}
+#quiz-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:18px;cursor:pointer;color:#bbb;transition:color .2s;}
+#quiz-close:hover{color:var(--blk);}
+#quiz-result{display:none;flex-direction:column;gap:16px;text-align:center;}
+#quiz-result.show{display:flex;}
+.result-score{font-size:52px;font-weight:900;color:var(--red);}
+.result-label{font-size:14px;font-weight:700;color:var(--blk);}
+.result-sub{font-size:12px;font-weight:500;color:#888;line-height:1.6;}
+.result-breakdown{display:flex;flex-direction:column;gap:6px;text-align:left;margin-top:8px;}
+.rb-item{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:10px;font-size:11px;font-weight:500;color:#444;line-height:1.5;}
+.rb-item.correct{background:#f0faf9;border-left:3px solid var(--teal);}
+.rb-item.wrong{background:var(--pink);border-left:3px solid var(--red);}
+.rb-icon{font-size:13px;flex-shrink:0;}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<button id="home" onclick="goTo(1)">🏠 Agenda</button>
+<div id="slides">
+
+<!-- S0 PORTADA -->
+<div class="slide" data-i="0">
+  <div class="orn tl"><div style="display:flex"><div class="sq" style="background:var(--red)"></div><div class="sq" style="background:var(--red)"></div></div><div style="display:flex"><div class="sq" style="background:var(--red)"></div><div class="sq" style="background:var(--lav)"></div></div></div>
+  <div class="orn br"><div style="display:flex"><div class="sq" style="background:var(--teal)"></div><div class="sq" style="background:var(--teal)"></div></div><div style="display:flex"><div class="sq" style="background:var(--lav)"></div><div class="sq" style="background:var(--teal)"></div></div></div>
+  <div class="inner">
+    <div class="eyebrow anim d1">Equipo Comercial · KAMs · BDMs</div>
+    <div class="ctitle anim d2"><span>Apprecio Beat</span></div>
+    <div style="font-size:14px;font-weight:600;color:#999;margin-bottom:20px;" class="anim d3">Qué logra tu cliente en D14, D30 y D90</div>
+    <div class="cline anim d4"></div>
+    <div class="cmeta anim d4">
+      <div class="cmi"><span class="ml">Duración</span><span class="mv">45 minutos</span></div>
+      <div class="cmi"><span class="ml">Audiencia</span><span class="mv">KAMs y BDMs</span></div>
+      <div class="cmi"><span class="ml">Instancia</span><span class="mv">Capacitación interna</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S1 AGENDA -->
+<div class="slide" data-i="1">
+  <div class="orn tr"><div class="sq" style="background:var(--red)"></div><div class="sq" style="background:var(--lav)"></div></div>
+  <div class="inner">
+    <div class="lbl anim d1">Capacitación</div>
+    <div class="ttl anim d2">Lo que <span>veremos</span> hoy.</div>
+    <div class="ag anim d3">
+      <div class="ai" onclick="goTo(2)"><span class="an">01</span><span class="at">¿Por qué el cliente necesita Apprecio Beat?</span><span class="ati">El problema real →</span></div>
+      <div class="ai" onclick="goTo(3)"><span class="an">02</span><span class="at">¿Cómo funciona el mecanismo de cambio?</span><span class="ati">El círculo virtuoso →</span></div>
+      <div class="ai" onclick="goTo(4)"><span class="an">03</span><span class="at">La metodología D14, D30 y D90</span><span class="ati">Cómo lo implementamos →</span></div>
+      <div class="ai" onclick="goTo(5)"><span class="an">04</span><span class="at">Primer movimiento real activación inicial</span><span class="ati">D14 →</span></div>
+      <div class="ai" onclick="goTo(6)"><span class="an">05</span><span class="at">El equipo ya sabe cómo va</span><span class="ati">D30 →</span></div>
+      <div class="ai" onclick="goTo(7)"><span class="an">06</span><span class="at">El hábito toma forma</span><span class="ati">D90 →</span></div>
+      <div class="ai" onclick="goTo(8)"><span class="an">07</span><span class="at">¿Qué pregunta el cliente durante el onboarding?</span><span class="ati">Preguntas frecuentes →</span></div>
+      <div class="ai" onclick="goTo(9)"><span class="an">08</span><span class="at">Recursos y herramientas disponibles</span><span class="ati">Assets →</span></div>
+      <div class="ai" onclick="goTo(10)"><span class="an">09</span><span class="at">NPS y CSAT · Cómo medimos la experiencia</span><span class="ati">Medición →</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S2 EL PROBLEMA REAL -->
+<div class="slide" data-i="2">
+  <div class="orn bl"><div class="sq" style="background:var(--lav)"></div><div class="sq" style="background:var(--red)"></div></div>
+  <div class="inner">
+    <div class="lbl anim d1">El problema real</div>
+    <div class="ttl anim d2">Lo que vive el cliente <span>antes</span> de Apprecio Beat.</div>
+    <div class="tg anim d3">
+      <div class="tc"><h4>Objetivos invisibles</h4><p>El equipo no sabe cómo va hasta que el jefe lo llama. Y para entonces ya es tarde para corregir.</p></div>
+      <div class="tc lav"><h4>Reconocimiento tardío</h4><p>Lo que alguien hace bien el viernes se menciona, si es que se llega a mencionar, en la reunión del lunes.</p></div>
+      <div class="tc teal"><h4>Incentivos desconectados</h4><p>Los premios no están ligados a los comportamientos que realmente importan. Nadie entiende por qué se gana qué.</p></div>
+      <div class="tc blk"><h4>Rotación silenciosa</h4><p>La gente se va sin que nadie lo haya visto venir. El problema no era el sueldo — era la invisibilidad.</p></div>
+    </div>
+    <div class="cbox anim d4">
+      <span class="ctag">EL PUNTO</span>
+      <p>La cultura no cambia por declaración. Cambia cuando los comportamientos correctos <span>se hacen visibles</span>, se reconocen y <span class="sp-teal">se incentivan en el momento</span> en que ocurren.</p>
+    </div>
+  </div>
+</div>
+
+<!-- S3 EL MECANISMO -->
+<div class="slide" data-i="3">
+  <div class="orn tr"><div class="sq" style="background:var(--teal)"></div><div class="sq" style="background:var(--lav)"></div></div>
+  <div class="inner">
+    <div class="lbl anim d1">El mecanismo</div>
+    <div class="ttl anim d2">Un colaborador <span>reconocido</span> se comporta distinto.</div>
+    <div class="anim d3" style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:8px;margin-bottom:16px;">
+      <div style="background:var(--pink);border-radius:12px;padding:16px;text-align:center;">
+        <div style="font-size:20px;margin-bottom:8px;">👁️</div>
+        <div style="font-size:12px;font-weight:800;color:var(--blk);margin-bottom:4px;">El esfuerzo<br>se hace visible</div>
+        <div style="font-size:10px;color:#888;">Scorecards, feed, reconocimientos</div>
+      </div>
+      <div style="text-align:center;color:#ccc;font-size:20px;">→</div>
+      <div style="background:#f5f3ff;border-radius:12px;padding:16px;text-align:center;">
+        <div style="font-size:20px;margin-bottom:8px;">🔄</div>
+        <div style="font-size:12px;font-weight:800;color:var(--blk);margin-bottom:4px;">El comportamiento<br>cambia</div>
+        <div style="font-size:10px;color:#888;">Más actividad, más calidad</div>
+      </div>
+      <div style="text-align:center;color:#ccc;font-size:20px;">→</div>
+      <div style="background:#f0faf9;border-radius:12px;padding:16px;text-align:center;">
+        <div style="font-size:20px;margin-bottom:8px;">📈</div>
+        <div style="font-size:12px;font-weight:800;color:var(--blk);margin-bottom:4px;">El resultado<br>mejora</div>
+        <div style="font-size:10px;color:#888;">Sin perseguir, sin suponer</div>
+      </div>
+    </div>
+    <div class="anim d4">
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#bbb;margin-bottom:9px;">Lo que cambia para el manager</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="display:flex;align-items:flex-start;gap:10px;padding:9px 13px;border-radius:9px;border:1.5px solid #f0f0f0;font-size:12px;color:#444;line-height:1.5;"><div style="width:7px;height:7px;border-radius:50%;background:var(--red);flex-shrink:0;margin-top:4px;"></div><div><strong style="color:var(--blk);">Deja de perseguir:</strong> cada persona sabe dónde está sin que nadie le pregunte.</div></div>
+        <div style="display:flex;align-items:flex-start;gap:10px;padding:9px 13px;border-radius:9px;border:1.5px solid #f0f0f0;font-size:12px;color:#444;line-height:1.5;"><div style="width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:4px;"></div><div><strong style="color:var(--blk);">Empieza a gestionar:</strong> ve quién necesita ayuda antes de que el problema escale.</div></div>
+        <div style="display:flex;align-items:flex-start;gap:10px;padding:9px 13px;border-radius:9px;border:1.5px solid #f0f0f0;font-size:12px;color:#444;line-height:1.5;"><div style="width:7px;height:7px;border-radius:50%;background:var(--lav);flex-shrink:0;margin-top:4px;"></div><div><strong style="color:var(--blk);">Reconoce en el momento:</strong> no en la reunión mensual cuando nadie recuerda qué pasó.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S4 METODOLOGÍA -->
+<div class="slide" data-i="4">
+  <div class="orn tl"><div style="display:flex"><div class="sq" style="background:var(--lav)"></div><div class="sq" style="background:var(--red)"></div></div></div>
+  <div class="orn br"><div style="display:flex"><div class="sq" style="background:var(--teal)"></div><div class="sq" style="background:var(--lav)"></div></div></div>
+  <div class="inner">
+    <div class="lbl anim d1">Metodología</div>
+    <div class="ttl anim d2">Cómo <span>implementamos</span> Apprecio Beat.</div>
+    <div class="meto-wrap anim d3">
+      <div class="meto-card m14">
+        <span class="meto-tag">D14</span>
+        <div class="meto-title">Primer movimiento real</div>
+        <div class="meto-desc">Lanzamos para todos, pero activamos primero a quienes tienen más disposición los early adopters, ese % que naturalmente mueve al resto del equipo cuando empieza a usar algo.</div>
+        <div class="meto-goal">🎯 Primer movimiento visible en el equipo</div>
+      </div>
+      <div class="meto-card m30">
+        <span class="meto-tag">D30</span>
+        <div class="meto-title">El equipo ya sabe cómo va</div>
+        <div class="meto-desc">Cada persona ve su avance sin que nadie le pregunte. El manager deja de perseguir y empieza a gestionar con datos reales.</div>
+        <div class="meto-goal">🎯 Hábito en construcción, diferencias visibles</div>
+      </div>
+      <div class="meto-card m90">
+        <span class="meto-tag">D90</span>
+        <div class="meto-title">El hábito toma forma</div>
+        <div class="meto-desc">El equipo tiene historia acumulada: XP, nivel, reconocimientos. El uso ya no depende de que alguien lo impulse ocurre porque forma parte del trabajo.</div>
+        <div class="meto-goal">🎯 Uso instalado, barrera de salida real</div>
+      </div>
+    </div>
+    <div class="cbox anim d4">
+      <span class="ctag">CLAVE</span>
+      <p>Cada etapa tiene foco, métricas y acciones específicas. <span>No es un lanzamiento es una activación por fases</span> donde cada hito demuestra valor antes de pasar al siguiente.</p>
+    </div>
+  </div>
+</div>
+
+<!-- S5 D14 -->
+<div class="slide" data-i="5">
+  <div class="orn tl"><div style="display:flex"><div class="sq" style="background:var(--lav)"></div><div class="sq" style="background:var(--lav)"></div></div></div>
+  <div class="inner">
+    <div class="phase-header anim d1">
+      <span class="phase-tag t14">D14</span>
+      <span class="phase-ttl">Primer movimiento <span>real.</span></span>
+    </div>
+    <div class="anim d2" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+      <div style="background:#f5f3ff;border-left:3px solid var(--lav);border-radius:10px;padding:12px 16px;">
+        <div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--lav);margin-bottom:5px;">Tu rol en esta etapa</div>
+        <p style="font-size:12px;font-weight:500;color:#444;line-height:1.6;">Acompañar el encendido. En el check-in del D14 no vas a revisar números — vas a validar que el arranque ocurrió y que el manager está involucrado desde el inicio.</p>
+      </div>
+      <div style="background:#fafafa;border-left:3px solid #ddd;border-radius:10px;padding:12px 16px;">
+        <div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#555;margin-bottom:5px;">Cómo orientar el check-in</div>
+        <p style="font-size:12px;font-weight:500;color:#555;line-height:1.6;">Revisá los datos de actividad antes de la reunión. En la conversación, enfocate en entender cómo vivió el equipo las primeras dos semanas: qué módulos exploraron, qué les generó más interés y si el manager ya está viendo el avance de su gente en la plataforma.</p>
+      </div>
+      <div style="background:#fff5f7;border-left:3px solid var(--red);border-radius:10px;padding:12px 16px;">
+        <div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:5px;">Riesgo a vigilar</div>
+        <p style="font-size:12px;font-weight:500;color:#444;line-height:1.6;">Que el lanzamiento quede en manos solo del administrador y el manager no participe. Si el manager no entró en los primeros 7 días, el equipo no va a entrar solo.</p>
+      </div>
+    </div>
+    <div class="tg anim d3" style="margin-bottom:12px;">
+      <div class="tc lav"><h4>Onboarding activado</h4><p>El equipo sabe qué tiene que hacer desde el día 1. No hay confusión sobre cómo empezar.</p></div>
+      <div class="tc"><h4>Módulos en uso</h4><p>Entrenamientos, reconocimientos P2P y primeros puntos Apprecio por velocidad de aprendizaje.</p></div>
+    </div>
+    <div class="kpi-section anim d4">
+      <div class="kpi-section-lbl">Ejemplos de KPIs — se definen con cada cliente</div>
+      <div class="kpi-pills">
+        <span class="kpi-pill red">% usuarios activos en plataforma</span>
+        <span class="kpi-pill lav">% entrenamientos completados</span>
+        <span class="kpi-pill">Tiempo promedio al primer login</span>
+        <span class="kpi-pill teal">% early adopters con perfil completo</span>
+      </div>
+      <div class="kpi-note">* Los valores meta se acuerdan con el cliente según tamaño, industria y madurez digital del equipo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- S6 D30 -->
+<div class="slide" data-i="6">
+  <div class="orn tr"><div class="sq" style="background:var(--teal)"></div><div class="sq" style="background:var(--teal)"></div></div>
+  <div class="inner">
+    <div class="phase-header anim d1">
+      <span class="phase-tag t30">D30</span>
+      <span class="phase-ttl">El equipo ya sabe <span>cómo va.</span></span>
+    </div>
+    <div class="anim d2" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+      <div style="background:#f0faf9;border-left:3px solid var(--teal);border-radius:10px;padding:12px 16px;">
+        <div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin-bottom:5px;">Tu rol en esta etapa</div>
+        <p style="font-size:12px;font-weight:500;color:#444;line-height:1.6;">Validar que el hábito está tomando forma. A los 30 días el dato más importante no es cuántos entraron — es si el manager está usando la plataforma para gestionar y no solo para mirar.</p>
+      </div>
+      <div style="background:#fafafa;border-left:3px solid #ddd;border-radius:10px;padding:12px 16px;">
+        <div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#555;margin-bottom:5px;">Cómo orientar el check-in</div>
+        <p style="font-size:12px;font-weight:500;color:#555;line-height:1.6;">Llegá con el dashboard revisado. La conversación tiene que girar en torno a los datos: qué está pasando con la actividad del equipo, cómo están usando los reconocimientos y qué está haciendo el manager con la información que tiene disponible.</p>
+      </div>
+      <div style="background:#fff5f7;border-left:3px solid var(--red);border-radius:10px;padding:12px 16px;">
+        <div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:5px;">Riesgo a vigilar</div>
+        <p style="font-size:12px;font-weight:500;color:#444;line-height:1.6;">Que el grupo activo sea siempre el mismo. Si al D30 los mismos de siempre concentran toda la actividad, la plataforma no se expandió se convirtió en herramienta de unos pocos.</p>
+      </div>
+    </div>
+    <div class="tg anim d3" style="margin-bottom:12px;">
+      <div class="tc teal"><h4>Scorecards individuales</h4><p>Cada persona ve dónde está y qué debe hacer. Sin que nadie le pregunte.</p></div>
+      <div class="tc lav"><h4>Segmentación visible</h4><p>Bronce → Plata → Oro. Las diferencias sirven para saber a quién ayudar y a quién reconocer.</p></div>
+    </div>
+    <div class="kpi-section anim d4">
+      <div class="kpi-section-lbl">Ejemplos de KPIs — se definen con cada cliente</div>
+      <div class="kpi-pills">
+        <span class="kpi-pill teal">% dotación activa en plataforma</span>
+        <span class="kpi-pill red">% en nivel Bronce o superior</span>
+        <span class="kpi-pill lav">N° challenges completados</span>
+        <span class="kpi-pill">Frecuencia de uso semanal</span>
+        <span class="kpi-pill teal">eNPS del equipo (pulso)</span>
+        <span class="kpi-pill">% managers que reconocen activamente</span>
+      </div>
+      <div class="kpi-note">* Los valores meta se acuerdan con el cliente según tamaño, industria y madurez digital del equipo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- S7 D90 -->
+<div class="slide" data-i="7">
+  <div class="orn br"><div style="display:flex"><div class="sq" style="background:var(--red)"></div><div class="sq" style="background:var(--red)"></div></div><div style="display:flex"><div class="sq" style="background:var(--lav)"></div><div class="sq" style="background:var(--red)"></div></div></div>
+  <div class="inner">
+    <div class="phase-header anim d1">
+      <span class="phase-tag t90">D90</span>
+      <span class="phase-ttl">El hábito <span>toma forma.</span></span>
+    </div>
+    <div class="anim d2" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+      <div style="background:#fff5f7;border-left:3px solid var(--red);border-radius:10px;padding:12px 16px;">
+        <div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:5px;">Tu rol en esta etapa</div>
+        <p style="font-size:12px;font-weight:500;color:#444;line-height:1.6;">Hacer la revisión de los 90 días con datos reales — no una reunión de cortesía. Trae el comparativo D14 vs D90, los niveles alcanzados y los reconocimientos emitidos. Eso cierra el ciclo y abre la conversación del siguiente período.</p>
+      </div>
+      <div style="background:#fafafa;border-left:3px solid #ddd;border-radius:10px;padding:12px 16px;">
+        <div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#555;margin-bottom:5px;">Cómo orientar el check-in</div>
+        <p style="font-size:12px;font-weight:500;color:#555;line-height:1.6;">Presentá la evolución del equipo con datos concretos: cuántas personas subieron de nivel, cómo cambió la distribución de actividad respecto al D14 y qué reconocimientos se generaron en el período. Las historias concretas de progreso son el argumento más sólido para la renovación.</p>
+      </div>
+      <div style="background:#fff5f7;border-left:3px solid var(--red);border-radius:10px;padding:12px 16px;">
+        <div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:5px;">Riesgo a vigilar</div>
+        <p style="font-size:12px;font-weight:500;color:#444;line-height:1.6;">Que el programa esté activo pero sin evolución mismos challenges, mismos niveles, sin nada nuevo. A los 90 días el programa necesita una capa de novedad para seguir generando interés.</p>
+      </div>
+    </div>
+    <div class="tg anim d3" style="margin-bottom:12px;">
+      <div class="tc"><h4>La barrera de salida</h4><p>El XP acumulado, el nivel Oro y los reconocimientos son difíciles de replicar. Hay pérdida real si se van.</p></div>
+      <div class="tc blk"><h4>Uso instalado</h4><p>Scorecards de largo plazo, recertificaciones y encuestas al D90 generan datos reales de la organización.</p></div>
+    </div>
+    <div class="kpi-section anim d4">
+      <div class="kpi-section-lbl">Ejemplos de KPIs — se definen con cada cliente</div>
+      <div class="kpi-pills">
+        <span class="kpi-pill red">% en nivel Plata u Oro</span>
+        <span class="kpi-pill">% con actividad sostenida 3 meses</span>
+        <span class="kpi-pill teal">Frecuencia de uso mensual</span>
+        <span class="kpi-pill lav">Tasa de retención vs. período anterior</span>
+        <span class="kpi-pill">eNPS post-implementación</span>
+        <span class="kpi-pill red">Tasa de reconocimiento equitativa</span>
+      </div>
+      <div class="kpi-note">* Los valores meta se acuerdan con el cliente según tamaño, industria y madurez digital del equipo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- S8 PREGUNTAS FRECUENTES -->
+<div class="slide" data-i="8">
+  <div class="orn tl"><div style="display:flex"><div class="sq" style="background:var(--red)"></div><div class="sq" style="background:var(--lav)"></div></div></div>
+  <div class="inner">
+    <div class="lbl anim d1">Preguntas frecuentes</div>
+    <div class="ttl anim d2">Lo que el cliente <span>pregunta</span> durante el onboarding.</div>
+    <div class="obj-list anim d3">
+      <div class="obj">
+        <div class="obj-q red"><span class="obj-label">Valor</span><span class="obj-question">"¿Cómo sé que esto está funcionando?"</span></div>
+        <div class="obj-answer">Pregúntale qué tendría que ver en los próximos 90 días para sentir que vale la pena. <strong>Que defina su propio criterio.</strong> Luego miden contra ese criterio juntos. El valor no se demuestra antes se construye durante el proceso.</div>
+      </div>
+      <div class="obj">
+        <div class="obj-q lav"><span class="obj-label">Tiempo</span><span class="obj-question">"¿Cuánto tarda en verse algo concreto?"</span></div>
+        <div class="obj-answer">El primer movimiento visible ocurre en <strong>D14.</strong> En dos semanas ya hay gente usando la plataforma y datos reales disponibles. No es un proyecto de meses es una activación por etapas donde cada hito se mide.</div>
+      </div>
+      <div class="obj">
+        <div class="obj-q teal"><span class="obj-label">Adopción</span><span class="obj-question">"¿Qué pasa si mi equipo no lo usa?"</span></div>
+        <div class="obj-answer">Lanzamos para todos, pero comenzamos potenciando a los early adopters, ese % que naturalmente arrastra al resto. <strong>Cuando ellos lo usan, el equipo lo ve.</strong> El CSM monitorea semana a semana y actúa antes de que la adopción caiga.</div>
+      </div>
+      <div class="obj">
+        <div class="obj-q blk"><span class="obj-label">Esfuerzo</span><span class="obj-question">"¿Cuánto trabajo extra le genera esto al manager?"</span></div>
+        <div class="obj-answer">Al inicio hay una curva breve de configuración. Pero al D30, el manager <strong>tiene menos trabajo operativo</strong>, no más: deja de perseguir avances porque la plataforma los muestra sola. El esfuerzo inicial se amortiza rápido.</div>
+      </div>
+      <div class="obj">
+        <div class="obj-q pink"><span class="obj-label">Privacidad</span><span class="obj-question">"¿Qué ven mis colaboradores de los demás?"</span></div>
+        <div class="obj-answer">El cliente controla qué es público y qué no. <strong>La visibilidad está diseñada para generar confianza, no vigilancia.</strong> Los reconocimientos son públicos porque eso refuerza la cultura los datos individuales de desempeño son del colaborador.</div>
+      </div>
+      <div class="obj">
+        <div class="obj-q grey"><span class="obj-label">Cultura</span><span class="obj-question">"Nosotros ya tenemos una cultura fuerte, ¿Para qué necesitamos esto?"</span></div>
+        <div class="obj-answer">Una cultura fuerte <strong>es exactamente donde esto funciona mejor.</strong> Apprecio Beat no crea cultura la hace visible y la sostiene en el día a día. Los equipos con buena cultura ven adopción más rápida y resultados más claros desde el D14.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S9 RECURSOS -->
+<div class="slide" data-i="9">
+  <div class="orn br"><div style="display:flex"><div class="sq" style="background:var(--teal)"></div><div class="sq" style="background:var(--lav)"></div></div></div>
+  <div class="inner">
+    <div class="lbl anim d1">Recursos</div>
+    <div class="ttl anim d2">Todo lo que <span>necesitas</span> para presentarlo.</div>
+    <div class="res-grid anim d3">
+
+      <div class="res-card">
+        <div class="res-icon">🗺️</div>
+        <div class="res-label">Herramienta</div>
+        <div class="res-name">Generador de Roadmap</div>
+        <div class="res-desc">Genera el plan de implementación personalizado por cliente automáticamente.</div>
+        <div class="res-links">
+          <a class="res-link-btn" href="https://cmanzano-stack.github.io/RoadmapGo/" target="_blank">Abrir herramienta →</a>
+          <a class="res-link-btn manual" href="https://drive.google.com/file/d/1j6oaLokGfKXZdJXQQdsjMn0HGdIP91Wf/view?usp=drive_link" target="_blank">Manual disponible</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <div class="res-icon">📊</div>
+        <div class="res-label">Generador</div>
+        <div class="res-name">Presentación Apprecio Beat</div>
+        <div class="res-desc">Genera la presentación D14, D30 y D90 personalizada por cliente en minutos.</div>
+        <div class="res-links">
+          <a class="res-link-btn" href="https://n8n.openip.cl/form/eef71d4d-eb09-41ad-9ac4-5f571aa0a91c" target="_blank">Abrir herramienta →</a>
+          <a class="res-link-btn manual" href="https://drive.google.com/file/d/1ojmZK_tNbJFUjOYce0J0ywmeD3sZ0amL/view?usp=drive_link" target="_blank">Manual disponible</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <div class="res-icon">🧮</div>
+        <div class="res-label">Herramienta</div>
+        <div class="res-name">Calculadora de Incentivos</div>
+        <div class="res-desc">Calcula el impacto económico del programa. Úsala en reunión para anclar el valor con números reales.</div>
+        <div class="res-links">
+          <a class="res-link-btn" href="https://cmanzano-stack.github.io/calculadoraclientes/" target="_blank">Abrir herramienta →</a>
+          <a class="res-link-btn manual" href="https://drive.google.com/file/d/1H1c2V-00TlCgWrtAfufxiiwLqnxwwFGu/view?usp=drive_link" target="_blank">Manual disponible</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <div class="res-icon">⚡</div>
+        <div class="res-label">Generador</div>
+        <div class="res-name">Generador de Acciones Apprecio Beat</div>
+        <div class="res-desc">Genera acciones concretas para cada etapa según el perfil del cliente.</div>
+        <div class="res-links">
+          <a class="res-link-btn" href="https://cmanzano-stack.github.io/AccionesApprecioBeat/" target="_blank">Abrir herramienta →</a>
+          <a class="res-link-btn manual" href="https://drive.google.com/file/d/1blfdYBcRQ4YCnLkPyVQk3z-x3vDbtKmv/view?usp=drive_link" target="_blank">Manual disponible</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- S10 NPS Y CSAT -->
+<div class="slide" data-i="10">
+  <div class="orn tr"><div class="sq" style="background:var(--teal)"></div><div class="sq" style="background:var(--lav)"></div></div>
+  <div class="inner">
+    <div class="lbl anim d1">Medición de experiencia</div>
+    <div class="ttl anim d2">Cómo escuchamos <span>al cliente</span> durante el proceso.</div>
+    <div class="tg anim d3" style="margin-bottom:14px;">
+      <div class="tc teal">
+        <h4>NPS · Net Promoter Score</h4>
+        <p>Mide la lealtad del cliente hacia Apprecio. Se aplica en momentos clave del ciclo para saber si recomendaría la plataforma. Nos da una señal de largo plazo sobre la relación.</p>
+      </div>
+      <div class="tc lav">
+        <h4>CSAT · Customer Satisfaction</h4>
+        <p>Mide la satisfacción puntual después de una interacción específica, como una reunión de check-in o una instancia de soporte. Nos dice cómo estuvo ese momento concreto.</p>
+      </div>
+    </div>
+    <div class="anim d4" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+      <div style="background:#fafafa;border-left:3px solid #ddd;border-radius:10px;padding:12px 16px;">
+        <div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#aaa;margin-bottom:5px;">¿Para qué sirve esto al equipo comercial?</div>
+        <p style="font-size:12px;font-weight:500;color:#555;line-height:1.6;">Las mediciones las coordina Diana y el equipo de CX. Ustedes van a recibir los resultados de sus clientes para saber cómo está la relación en cada etapa del onboarding, antes de que un problema escale.</p>
+      </div>
+    </div>
+    <div class="cbox anim d5">
+      <span class="ctag">A TENER EN CUENTA</span>
+      <p>Las mediciones son <span>continuas a lo largo del onboarding</span>. Si el resultado de un cliente muestra una señal negativa, el equipo de CX lo comparte con el KAM para que pueda actuar antes de que el problema escale.</p>
+    </div>
+  </div>
+</div>
+
+<!-- S11 PRÓXIMOS PASOS -->
+<div class="slide" data-i="11">
+  <div class="orn tl"><div style="display:flex"><div class="sq" style="background:var(--red)"></div><div class="sq" style="background:var(--lav)"></div></div></div>
+  <div class="orn br"><div style="display:flex"><div class="sq" style="background:var(--teal)"></div><div class="sq" style="background:var(--teal)"></div></div></div>
+  <div class="inner">
+    <div class="lbl anim d1">Próximos pasos</div>
+    <div class="ttl anim d2">El camino al <span>lanzamiento.</span></div>
+    <div class="anim d3" style="display:flex;flex-direction:column;gap:9px;margin-bottom:16px;">
+      <div class="pp-item done">
+        <div class="pp-dot"></div>
+        <div class="pp-tag">Capacitación 1</div>
+        <div class="pp-title">Producto · Assets · Primera ola</div>
+        <div class="pp-badge">Completada ✅</div>
+      </div>
+      <div class="pp-item done">
+        <div class="pp-dot"></div>
+        <div class="pp-tag">Capacitación 2</div>
+        <div class="pp-title">¿Cómo lo vendemos?</div>
+        <div class="pp-badge">Completada ✅</div>
+      </div>
+      <div class="pp-item active-now">
+        <div class="pp-dot"></div>
+        <div class="pp-tag">Capacitación 3 · Hoy</div>
+        <div class="pp-title">Onboarding Beat · D14, D30 y D90</div>
+        <div class="pp-badge">En curso ●</div>
+      </div>
+      <div class="pp-item pending">
+        <div class="pp-dot"></div>
+        <div class="pp-tag">Capacitación 4</div>
+        <div class="pp-title">Lanzamiento interno de la plataforma</div>
+        <div class="pp-badge">Próximamente</div>
+      </div>
+    </div>
+    <div class="anim d4" style="background:var(--pink);border-radius:10px;padding:13px 17px;font-size:12px;font-weight:500;color:#555;line-height:1.6;border-left:3px solid var(--red);">
+      En la <strong>Capacitación 4</strong> seremos partícipes del lanzamiento de la plataforma de forma interna, viendo la usabilidad en primera persona. Será nuestra primera experiencia como usuarios de Apprecio Beat.
+    </div>
+  </div>
+</div>
+
+</div>
+
+<button class="arr" id="pv" onclick="changeSlide(-1)">←</button>
+<button class="arr" id="nx" onclick="changeSlide(1)">→</button>
+<div id="dots"></div>
+<div id="ct"></div>
+
+<!-- ZOOM -->
+<div id="zoom-ctrl">
+  <button class="zoom-btn" onclick="zoomOut()">−</button>
+  <span id="zoom-val">100%</span>
+  <button class="zoom-btn" onclick="zoomIn()">+</button>
+</div>
+
+<!-- AGENDA MINI PANEL -->
+<div id="agenda-panel">
+  <div class="ap-item" data-slide="0"><div class="ap-dot"></div><span class="ap-num">00</span><span class="ap-label">Portada</span></div>
+  <div class="ap-item" data-slide="1"><div class="ap-dot"></div><span class="ap-num">01</span><span class="ap-label">Agenda</span></div>
+  <div class="ap-item" data-slide="2"><div class="ap-dot"></div><span class="ap-num">02</span><span class="ap-label">El problema real</span></div>
+  <div class="ap-item" data-slide="3"><div class="ap-dot"></div><span class="ap-num">03</span><span class="ap-label">El mecanismo</span></div>
+  <div class="ap-item" data-slide="4"><div class="ap-dot"></div><span class="ap-num">04</span><span class="ap-label">Metodología</span></div>
+  <div class="ap-item" data-slide="5"><div class="ap-dot"></div><span class="ap-num">05</span><span class="ap-label">D14</span></div>
+  <div class="ap-item" data-slide="6"><div class="ap-dot"></div><span class="ap-num">06</span><span class="ap-label">D30</span></div>
+  <div class="ap-item" data-slide="7"><div class="ap-dot"></div><span class="ap-num">07</span><span class="ap-label">D90</span></div>
+  <div class="ap-item" data-slide="8"><div class="ap-dot"></div><span class="ap-num">08</span><span class="ap-label">Preguntas frecuentes</span></div>
+  <div class="ap-item" data-slide="9"><div class="ap-dot"></div><span class="ap-num">09</span><span class="ap-label">Recursos</span></div>
+  <div class="ap-item" data-slide="10"><div class="ap-dot"></div><span class="ap-num">10</span><span class="ap-label">NPS y CSAT</span></div>
+  <div class="ap-item" data-slide="11"><div class="ap-dot"></div><span class="ap-num">11</span><span class="ap-label">Próximos pasos</span></div>
+</div>
+
+<!-- QUIZ BUTTON -->
+<button id="quiz-open-btn" onclick="openQuiz()" style="position:fixed;top:16px;right:64px;z-index:200;background:var(--red);border:none;border-radius:20px;padding:6px 16px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:#fff;cursor:pointer;display:flex;align-items:center;gap:7px;transition:opacity .2s;">
+  ✏️ Cuestionario
+</button>
+
+<!-- QUIZ MODAL -->
+<div id="quiz-overlay">
+  <div id="quiz-box">
+    <button id="quiz-close" onclick="closeQuiz()">✕</button>
+    <div class="quiz-header">
+      <div class="quiz-eyebrow">Post-capacitación</div>
+      <div class="quiz-title">¿Qué tan claro quedó<br>el onboarding Beat?</div>
+    </div>
+    <div class="quiz-prog" id="quiz-prog"></div>
+
+    <!-- Q1 -->
+    <div class="quiz-q active" data-q="0">
+      <div class="quiz-q-num">Pregunta 1 de 5</div>
+      <div class="quiz-q-text">¿Cuál es el objetivo principal del check-in en D14?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="false">Revisar los KPIs del cliente y presentar un informe.</button>
+        <button class="quiz-opt" data-correct="true">Validar que el arranque ocurrió y que el manager está involucrado.</button>
+        <button class="quiz-opt" data-correct="false">Configurar los módulos de entrenamiento de la plataforma.</button>
+        <button class="quiz-opt" data-correct="false">Presentar el comparativo de actividad frente a otros clientes.</button>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz-q" data-q="1">
+      <div class="quiz-q-num">Pregunta 2 de 5</div>
+      <div class="quiz-q-text">Si al D30 el grupo activo siempre es el mismo, ¿qué indica eso?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="false">Que el programa está funcionando bien con los early adopters.</button>
+        <button class="quiz-opt" data-correct="false">Que el cliente necesita más presupuesto para incentivos.</button>
+        <button class="quiz-opt" data-correct="true">Que la plataforma no se expandió dentro del equipo y hay que actuar.</button>
+        <button class="quiz-opt" data-correct="false">Que es normal y se corrige solo al llegar al D90.</button>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz-q" data-q="2">
+      <div class="quiz-q-num">Pregunta 3 de 5</div>
+      <div class="quiz-q-text">¿Qué diferencia al NPS del CSAT en el contexto del onboarding?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="false">El NPS lo aplica el KAM, el CSAT lo aplica el cliente directamente.</button>
+        <button class="quiz-opt" data-correct="true">El NPS mide lealtad de largo plazo, el CSAT mide satisfacción en una interacción puntual.</button>
+        <button class="quiz-opt" data-correct="false">Son lo mismo pero con distintos nombres según la industria.</button>
+        <button class="quiz-opt" data-correct="false">El CSAT se aplica solo al D90, el NPS en cada check-in.</button>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quiz-q" data-q="3">
+      <div class="quiz-q-num">Pregunta 4 de 5</div>
+      <div class="quiz-q-text">¿Qué genera la "barrera de salida" que mencionamos en D90?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="false">La firma de un contrato de permanencia con el cliente.</button>
+        <button class="quiz-opt" data-correct="false">La integración técnica de Beat con el sistema del cliente.</button>
+        <button class="quiz-opt" data-correct="true">El XP acumulado, los niveles alcanzados y los reconocimientos recibidos por el equipo.</button>
+        <button class="quiz-opt" data-correct="false">El número de módulos de entrenamiento completados en la plataforma.</button>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="quiz-q" data-q="4">
+      <div class="quiz-q-num">Pregunta 5 de 5</div>
+      <div class="quiz-q-text">Cuando un cliente pregunta "¿cómo sé que esto está funcionando?", ¿cuál es la respuesta correcta?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="false">Mostrarle los KPIs de otros clientes similares como referencia.</button>
+        <button class="quiz-opt" data-correct="false">Explicarle que los resultados se ven recién al D90.</button>
+        <button class="quiz-opt" data-correct="false">Enviarle un reporte semanal con métricas de actividad.</button>
+        <button class="quiz-opt" data-correct="true">Pedirle que él defina qué tendría que ver en 90 días para sentir que valió la pena.</button>
+      </div>
+    </div>
+
+    <!-- RESULTADO -->
+    <div id="quiz-result">
+      <div class="result-score" id="result-score"></div>
+      <div class="result-label" id="result-label"></div>
+      <div class="result-sub" id="result-sub"></div>
+      <div class="result-breakdown" id="result-breakdown"></div>
+      <button class="quiz-btn primary" onclick="resetQuiz()" style="margin-top:8px;align-self:center;">Volver a intentar</button>
+    </div>
+
+    <div class="quiz-nav" id="quiz-nav">
+      <button class="quiz-btn secondary" id="quiz-prev" onclick="quizPrev()" disabled>← Anterior</button>
+      <button class="quiz-btn primary" id="quiz-next" onclick="quizNext()" disabled>Siguiente →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── SLIDES ──
+const T=12;let c=0,busy=false;
+const sl=document.querySelectorAll('.slide');
+const de=document.getElementById('dots');
+const bar=document.getElementById('bar');
+const ctr=document.getElementById('ct');
+const hb=document.getElementById('home');
+for(let i=0;i<T;i++){const d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.onclick=()=>goTo(i);de.appendChild(d);}
+
+const AGENDA_SLIDE = 1;
+
+function upd(){
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===c));
+  bar.style.width=((c+1)/T*100)+'%';
+  ctr.textContent=(c+1)+' / '+T;
+  hb.classList.toggle('on',c>1);
+  // agenda panel: visible en todas menos portada y agenda misma
+  const ap = document.getElementById('agenda-panel');
+  ap.classList.toggle('visible', c > 1);
+  // marcar item activo
+  document.querySelectorAll('.ap-item').forEach(item=>{
+    item.classList.toggle('ap-active', parseInt(item.dataset.slide)===c);
+  });
+}
+
+function goTo(idx){
+  if(busy||idx===c||idx<0||idx>=T)return;
+  busy=true;
+  const pv=sl[c],nx=sl[idx],dir=idx>c?1:-1;
+  pv.classList.remove('active');
+  pv.classList.add('exit');
+  nx.style.cssText='opacity:0;transform:translateX('+(dir*60)+'px)';
+  nx.classList.add('active');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    nx.style.cssText='opacity:1;transform:translateX(0);transition:opacity .42s ease,transform .42s ease';
+  }));
+  setTimeout(()=>{pv.classList.remove('exit');pv.style.cssText='';busy=false;},450);
+  const prev=c;
+  c=idx;
+  upd();
+  // si venimos de una slide de contenido (no agenda, no portada), volvemos a agenda brevemente
+  if(prev > AGENDA_SLIDE && idx > AGENDA_SLIDE && prev !== idx){
+    // no hacer nada extra, el panel lateral hace el trabajo
+  }
+}
+
+function changeSlide(d){goTo(c+d);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')changeSlide(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')changeSlide(-1);
+});
+let tx=0;
+document.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)changeSlide(dx<0?1:-1);});
+
+// agenda panel click
+document.querySelectorAll('.ap-item').forEach(item=>{
+  item.addEventListener('click',()=>goTo(parseInt(item.dataset.slide)));
+});
+
+sl[0].classList.add('active');upd();
+
+// ── ZOOM ──
+let zoom=1;
+const zoomStep=0.1, zoomMin=0.6, zoomMax=1.6;
+const zoomVal=document.getElementById('zoom-val');
+function applyZoom(){
+  document.getElementById('slides').style.transform=`scale(${zoom})`;
+  document.getElementById('slides').style.transformOrigin='center center';
+  zoomVal.textContent=Math.round(zoom*100)+'%';
+}
+function zoomIn(){if(zoom<zoomMax){zoom=Math.min(zoomMax,+(zoom+zoomStep).toFixed(1));applyZoom();}}
+function zoomOut(){if(zoom>zoomMin){zoom=Math.max(zoomMin,+(zoom-zoomStep).toFixed(1));applyZoom();}}
+
+// ── QUIZ ──
+const questions = document.querySelectorAll('.quiz-q');
+const progBars = document.getElementById('quiz-prog');
+let qCurrent = 0;
+const answers = new Array(5).fill(null);
+const correctAnswers = [];
+
+// build progress bars
+questions.forEach((_,i)=>{
+  const b=document.createElement('div');
+  b.className='quiz-prog-bar';
+  progBars.appendChild(b);
+});
+
+function updateProgBars(){
+  document.querySelectorAll('.quiz-prog-bar').forEach((b,i)=>{
+    b.className='quiz-prog-bar'+(i<qCurrent?' done':i===qCurrent?' active':'');
+  });
+}
+
+function quizRender(){
+  questions.forEach((q,i)=>q.classList.toggle('active',i===qCurrent));
+  document.getElementById('quiz-prev').disabled = qCurrent===0;
+  const nextBtn = document.getElementById('quiz-next');
+  const isLast = qCurrent===questions.length-1;
+  nextBtn.textContent = isLast ? 'Ver resultado →' : 'Siguiente →';
+  nextBtn.disabled = answers[qCurrent]===null;
+  updateProgBars();
+  // restore selected state
+  const opts = questions[qCurrent].querySelectorAll('.quiz-opt');
+  opts.forEach((o,i)=>{
+    o.classList.toggle('selected', answers[qCurrent]===i);
+  });
+}
+
+// option click
+document.querySelectorAll('.quiz-q').forEach((q,qi)=>{
+  q.querySelectorAll('.quiz-opt').forEach((opt,oi)=>{
+    opt.addEventListener('click',()=>{
+      answers[qi]=oi;
+      q.querySelectorAll('.quiz-opt').forEach((o,i)=>o.classList.toggle('selected',i===oi));
+      document.getElementById('quiz-next').disabled=false;
+    });
+  });
+});
+
+function quizNext(){
+  if(qCurrent < questions.length-1){
+    qCurrent++;
+    quizRender();
+  } else {
+    showResult();
+  }
+}
+
+function quizPrev(){
+  if(qCurrent>0){qCurrent--;quizRender();}
+}
+
+function showResult(){
+  document.querySelectorAll('.quiz-q').forEach(q=>q.classList.remove('active'));
+  document.getElementById('quiz-nav').style.display='none';
+  const result = document.getElementById('quiz-result');
+  result.classList.add('show');
+
+  let score=0;
+  const qData=[
+    {text:'¿Cuál es el objetivo principal del check-in en D14?', correct:1},
+    {text:'Si al D30 el grupo activo siempre es el mismo...', correct:2},
+    {text:'¿Qué diferencia al NPS del CSAT?', correct:1},
+    {text:'¿Qué genera la barrera de salida en D90?', correct:2},
+    {text:'Cuando el cliente pregunta "¿cómo sé que funciona?"...', correct:3},
+  ];
+
+  const breakdown = document.getElementById('result-breakdown');
+  breakdown.innerHTML='';
+
+  qData.forEach((q,i)=>{
+    const opts = questions[i].querySelectorAll('.quiz-opt');
+    const isCorrect = answers[i]===q.correct;
+    if(isCorrect) score++;
+    const div=document.createElement('div');
+    div.className='rb-item '+(isCorrect?'correct':'wrong');
+    div.innerHTML=`<span class="rb-icon">${isCorrect?'✅':'❌'}</span><div><strong>${q.text}</strong><br>${isCorrect?'Correcto':'Respuesta correcta: '+opts[q.correct].textContent.trim()}</div>`;
+    breakdown.appendChild(div);
+  });
+
+  document.getElementById('result-score').textContent=score+'/5';
+  const labels=['Hay que repasar la capacitación 💪','Buen arranque, reforzá los detalles','Muy bien, vas por buen camino 👏','¡Perfecto! Tenés todo claro ⭐'];
+  const idx = score<=1?0:score<=2?1:score<=3?2:3;
+  document.getElementById('result-label').textContent=labels[idx];
+  document.getElementById('result-sub').textContent='Revisá el desglose para ver qué puntos vale la pena releer antes del primer check-in con un cliente.';
+}
+
+function resetQuiz(){
+  qCurrent=0;
+  answers.fill(null);
+  document.getElementById('quiz-result').classList.remove('show');
+  document.getElementById('quiz-nav').style.display='flex';
+  quizRender();
+  document.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('selected'));
+}
+
+function openQuiz(){document.getElementById('quiz-overlay').classList.add('open');quizRender();}
+function closeQuiz(){document.getElementById('quiz-overlay').classList.remove('open');}
+document.getElementById('quiz-overlay').addEventListener('click',e=>{if(e.target===document.getElementById('quiz-overlay'))closeQuiz();});
+</script>
+</body>
+</html>
