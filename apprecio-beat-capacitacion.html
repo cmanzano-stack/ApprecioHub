@@ -127,11 +127,7 @@ body{font-family:'Montserrat',sans-serif;position:fixed;top:0;left:0;width:100vw
 .res-label{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--red);}
 .res-name{font-size:14px;font-weight:800;color:var(--blk);}
 .res-desc{font-size:11px;font-weight:500;color:#888;line-height:1.5;}
-.res-links{display:flex;align-items:center;gap:12px;margin-top:2px;flex-wrap:wrap;}
-.res-link-btn{font-size:10px;font-weight:700;color:var(--teal);text-decoration:none;padding:3px 10px;border-radius:12px;border:1.5px solid rgba(69,193,173,.3);background:#f0faf9;transition:background .2s,border-color .2s;}
-.res-link-btn:hover{background:rgba(69,193,173,.15);border-color:var(--teal);}
-.res-link-btn.manual{font-size:10px;font-weight:700;color:#7b6dc7;text-decoration:none;padding:3px 10px;border-radius:12px;border:1.5px solid rgba(178,168,231,.35);background:#f5f3ff;transition:background .2s,border-color .2s;}
-.res-link-btn.manual:hover{background:rgba(178,168,231,.2);border-color:var(--lav);}
+.res-link{font-size:10px;font-weight:700;color:var(--teal);}
 .close-card{background:var(--blk);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:14px;}
 .close-name{font-size:24px;font-weight:900;color:var(--wht);}
 .close-role{font-size:12px;font-weight:600;color:rgba(255,255,255,.45);}
@@ -139,6 +135,7 @@ body{font-family:'Montserrat',sans-serif;position:fixed;top:0;left:0;width:100vw
 .close-contacts{display:flex;gap:24px;}
 .cl{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);}
 .cv{font-size:12px;font-weight:600;color:var(--teal);}
+/* PRÓXIMOS PASOS */
 .pp-item{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:12px;border:1.5px solid #f0f0f0;}
 .pp-item.done{background:#fafafa;}
 .pp-item.active-now{border:2px solid var(--red);background:var(--pink);}
@@ -159,65 +156,6 @@ body{font-family:'Montserrat',sans-serif;position:fixed;top:0;left:0;width:100vw
 .pp-item.done .pp-badge{color:#aaa;}
 .pp-item.active-now .pp-badge{color:var(--red);}
 .pp-item.pending .pp-badge{color:#ccc;}
-
-/* ZOOM CONTROLS */
-#zoom-ctrl{position:fixed;bottom:22px;left:64px;display:flex;align-items:center;gap:6px;z-index:200;}
-.zoom-btn{width:28px;height:28px;border-radius:50%;border:1.5px solid #e5e5e5;background:var(--wht);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--blk);transition:border-color .2s,color .2s;font-family:'Montserrat',sans-serif;}
-.zoom-btn:hover{border-color:var(--red);color:var(--red);}
-#zoom-val{font-size:10px;font-weight:700;color:#bbb;min-width:32px;text-align:center;}
-
-/* AGENDA MINI PANEL */
-#agenda-panel{position:fixed;top:50%;right:16px;transform:translateY(-50%);background:var(--wht);border:1.5px solid #eee;border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;gap:4px;z-index:200;box-shadow:0 4px 20px rgba(0,0,0,.08);opacity:0;pointer-events:none;transition:opacity .3s;}
-#agenda-panel.visible{opacity:1;pointer-events:all;}
-.ap-item{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;cursor:pointer;transition:background .2s;}
-.ap-item:hover{background:#f9f9f9;}
-.ap-item.ap-active{background:var(--pink);}
-.ap-num{font-size:9px;font-weight:800;color:#ccc;min-width:16px;}
-.ap-item.ap-active .ap-num{color:var(--red);}
-.ap-label{font-size:10px;font-weight:600;color:#aaa;white-space:nowrap;}
-.ap-item.ap-active .ap-label{color:var(--blk);}
-.ap-dot{width:5px;height:5px;border-radius:50%;background:#e5e5e5;flex-shrink:0;}
-.ap-item.ap-active .ap-dot{background:var(--red);}
-
-/* QUIZ MODAL */
-#quiz-overlay{position:fixed;inset:0;background:rgba(27,27,27,.7);backdrop-filter:blur(4px);z-index:500;display:none;align-items:center;justify-content:center;}
-#quiz-overlay.open{display:flex;}
-#quiz-box{background:var(--wht);border-radius:20px;padding:36px 40px;width:540px;max-width:90vw;max-height:88vh;overflow-y:auto;position:relative;}
-.quiz-header{margin-bottom:24px;}
-.quiz-eyebrow{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
-.quiz-eyebrow::before{content:'';width:20px;height:2px;background:var(--red);display:inline-block;}
-.quiz-title{font-size:22px;font-weight:900;color:var(--blk);line-height:1.2;}
-.quiz-prog{display:flex;gap:4px;margin-bottom:28px;}
-.quiz-prog-bar{height:3px;border-radius:2px;flex:1;background:#f0f0f0;transition:background .3s;}
-.quiz-prog-bar.done{background:var(--red);}
-.quiz-prog-bar.active{background:var(--lav);}
-.quiz-q{display:none;flex-direction:column;gap:14px;}
-.quiz-q.active{display:flex;}
-.quiz-q-num{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lav);}
-.quiz-q-text{font-size:15px;font-weight:800;color:var(--blk);line-height:1.4;}
-.quiz-options{display:flex;flex-direction:column;gap:8px;}
-.quiz-opt{padding:11px 16px;border-radius:10px;border:1.5px solid #f0f0f0;font-size:13px;font-weight:600;color:#555;cursor:pointer;transition:border-color .2s,background .2s,color .2s;text-align:left;background:var(--wht);font-family:'Montserrat',sans-serif;}
-.quiz-opt:hover{border-color:var(--lav);background:#f5f3ff;color:var(--blk);}
-.quiz-opt.selected{border-color:var(--red);background:var(--pink);color:var(--blk);}
-.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;}
-.quiz-btn{padding:10px 22px;border-radius:10px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:800;cursor:pointer;transition:opacity .2s;}
-.quiz-btn.primary{background:var(--red);color:var(--wht);border:none;}
-.quiz-btn.primary:hover{opacity:.85;}
-.quiz-btn.secondary{background:transparent;color:#aaa;border:1.5px solid #eee;}
-.quiz-btn.secondary:hover{border-color:#ccc;color:#666;}
-.quiz-btn:disabled{opacity:.35;cursor:not-allowed;}
-#quiz-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:18px;cursor:pointer;color:#bbb;transition:color .2s;}
-#quiz-close:hover{color:var(--blk);}
-#quiz-result{display:none;flex-direction:column;gap:16px;text-align:center;}
-#quiz-result.show{display:flex;}
-.result-score{font-size:52px;font-weight:900;color:var(--red);}
-.result-label{font-size:14px;font-weight:700;color:var(--blk);}
-.result-sub{font-size:12px;font-weight:500;color:#888;line-height:1.6;}
-.result-breakdown{display:flex;flex-direction:column;gap:6px;text-align:left;margin-top:8px;}
-.rb-item{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:10px;font-size:11px;font-weight:500;color:#444;line-height:1.5;}
-.rb-item.correct{background:#f0faf9;border-left:3px solid var(--teal);}
-.rb-item.wrong{background:var(--pink);border-left:3px solid var(--red);}
-.rb-icon{font-size:13px;flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -257,7 +195,6 @@ body{font-family:'Montserrat',sans-serif;position:fixed;top:0;left:0;width:100vw
       <div class="ai" onclick="goTo(7)"><span class="an">06</span><span class="at">El hábito toma forma</span><span class="ati">D90 →</span></div>
       <div class="ai" onclick="goTo(8)"><span class="an">07</span><span class="at">¿Qué pregunta el cliente durante el onboarding?</span><span class="ati">Preguntas frecuentes →</span></div>
       <div class="ai" onclick="goTo(9)"><span class="an">08</span><span class="at">Recursos y herramientas disponibles</span><span class="ati">Assets →</span></div>
-      <div class="ai" onclick="goTo(10)"><span class="an">09</span><span class="at">NPS y CSAT · Cómo medimos la experiencia</span><span class="ati">Medición →</span></div>
     </div>
   </div>
 </div>
@@ -361,12 +298,12 @@ body{font-family:'Montserrat',sans-serif;position:fixed;top:0;left:0;width:100vw
     </div>
     <div class="anim d2" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
       <div style="background:#f5f3ff;border-left:3px solid var(--lav);border-radius:10px;padding:12px 16px;">
-        <div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--lav);margin-bottom:5px;">Tu rol en esta etapa</div>
-        <p style="font-size:12px;font-weight:500;color:#444;line-height:1.6;">Acompañar el encendido. En el check-in del D14 no vas a revisar números — vas a validar que el arranque ocurrió y que el manager está involucrado desde el inicio.</p>
+        <div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--lav);margin-bottom:5px;">Tu rol en esta etapa</div>
+        <p style="font-size:12px;font-weight:500;color:#444;line-height:1.6;">Acompañar el encendido. En el check-in del D14 no vas a revisar números vas a revisar si el equipo tuvo un primer movimiento real. ¿Alguien entró? ¿Alguien reconoció a alguien? ¿El manager lo vio?</p>
       </div>
       <div style="background:#fafafa;border-left:3px solid #ddd;border-radius:10px;padding:12px 16px;">
-        <div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#555;margin-bottom:5px;">Cómo orientar el check-in</div>
-        <p style="font-size:12px;font-weight:500;color:#555;line-height:1.6;">Revisá los datos de actividad antes de la reunión. En la conversación, enfocate en entender cómo vivió el equipo las primeras dos semanas: qué módulos exploraron, qué les generó más interés y si el manager ya está viendo el avance de su gente en la plataforma.</p>
+        <div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#aaa;margin-bottom:5px;">Qué preguntar en el check-in</div>
+        <p style="font-size:12px;font-weight:500;color:#555;line-height:1.6;">"¿Hubo alguien que entró solo, sin que nadie lo empujara?" y "¿El manager lo notó?" Si la respuesta es sí a las dos, el arranque está bien. Si no, hay que actuar antes de que el silencio se instale.</p>
       </div>
       <div style="background:#fff5f7;border-left:3px solid var(--red);border-radius:10px;padding:12px 16px;">
         <div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:5px;">Riesgo a vigilar</div>
@@ -400,12 +337,12 @@ body{font-family:'Montserrat',sans-serif;position:fixed;top:0;left:0;width:100vw
     </div>
     <div class="anim d2" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
       <div style="background:#f0faf9;border-left:3px solid var(--teal);border-radius:10px;padding:12px 16px;">
-        <div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin-bottom:5px;">Tu rol en esta etapa</div>
-        <p style="font-size:12px;font-weight:500;color:#444;line-height:1.6;">Validar que el hábito está tomando forma. A los 30 días el dato más importante no es cuántos entraron — es si el manager está usando la plataforma para gestionar y no solo para mirar.</p>
+        <div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:5px;">Tu rol en esta etapa</div>
+        <p style="font-size:12px;font-weight:500;color:#444;line-height:1.6;">Revisar si el hábito está tomando forma o si el uso depende de que alguien lo empuje. A los 30 días el dato más importante no es cuántos entraron es si el manager está usando la información para gestionar.</p>
       </div>
       <div style="background:#fafafa;border-left:3px solid #ddd;border-radius:10px;padding:12px 16px;">
-        <div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#555;margin-bottom:5px;">Cómo orientar el check-in</div>
-        <p style="font-size:12px;font-weight:500;color:#555;line-height:1.6;">Llegá con el dashboard revisado. La conversación tiene que girar en torno a los datos: qué está pasando con la actividad del equipo, cómo están usando los reconocimientos y qué está haciendo el manager con la información que tiene disponible.</p>
+        <div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#aaa;margin-bottom:5px;">Qué revisar en el check-in</div>
+        <p style="font-size:12px;font-weight:500;color:#555;line-height:1.6;">Mira el dashboard antes de la reunión: ¿Hay personas sin actividad las últimas dos semanas? ¿El manager reconoció a alguien este mes? Los datos te dan la agenda — no llegues sin haberlos revisado.</p>
       </div>
       <div style="background:#fff5f7;border-left:3px solid var(--red);border-radius:10px;padding:12px 16px;">
         <div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:5px;">Riesgo a vigilar</div>
@@ -441,12 +378,12 @@ body{font-family:'Montserrat',sans-serif;position:fixed;top:0;left:0;width:100vw
     </div>
     <div class="anim d2" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
       <div style="background:#fff5f7;border-left:3px solid var(--red);border-radius:10px;padding:12px 16px;">
-        <div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:5px;">Tu rol en esta etapa</div>
-        <p style="font-size:12px;font-weight:500;color:#444;line-height:1.6;">Hacer la revisión de los 90 días con datos reales — no una reunión de cortesía. Trae el comparativo D14 vs D90, los niveles alcanzados y los reconocimientos emitidos. Eso cierra el ciclo y abre la conversación del siguiente período.</p>
+        <div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:5px;">Tu rol en esta etapa</div>
+        <p style="font-size:12px;font-weight:500;color:#444;line-height:1.6;">Hacer la revisión de los 90 días con datos reales no una reunión de cortesía. Trae el comparativo de actividad D14 vs D90, los niveles alcanzados y los reconocimientos emitidos. Eso es lo que cierra el ciclo y abre la conversación del siguiente período.</p>
       </div>
       <div style="background:#fafafa;border-left:3px solid #ddd;border-radius:10px;padding:12px 16px;">
-        <div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#555;margin-bottom:5px;">Cómo orientar el check-in</div>
-        <p style="font-size:12px;font-weight:500;color:#555;line-height:1.6;">Presentá la evolución del equipo con datos concretos: cuántas personas subieron de nivel, cómo cambió la distribución de actividad respecto al D14 y qué reconocimientos se generaron en el período. Las historias concretas de progreso son el argumento más sólido para la renovación.</p>
+        <div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#aaa;margin-bottom:5px;">Qué revisar en el check-in</div>
+        <p style="font-size:12px;font-weight:500;color:#555;line-height:1.6;">¿Cuántas personas subieron de nivel? ¿El uso es distribuido o concentrado en los mismos? ¿Hay algún colaborador que empezó en Bronce y llegó a Oro? Esas historias concretas son el argumento más poderoso para la renovación.</p>
       </div>
       <div style="background:#fff5f7;border-left:3px solid var(--red);border-radius:10px;padding:12px 16px;">
         <div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:5px;">Riesgo a vigilar</div>
@@ -514,116 +451,75 @@ body{font-family:'Montserrat',sans-serif;position:fixed;top:0;left:0;width:100vw
     <div class="lbl anim d1">Recursos</div>
     <div class="ttl anim d2">Todo lo que <span>necesitas</span> para presentarlo.</div>
     <div class="res-grid anim d3">
-
-      <div class="res-card">
+      <a class="res-card" href="https://cmanzano-stack.github.io/RoadmapGo/" target="_blank">
         <div class="res-icon">🗺️</div>
         <div class="res-label">Herramienta</div>
         <div class="res-name">Generador de Roadmap</div>
         <div class="res-desc">Genera el plan de implementación personalizado por cliente automáticamente.</div>
-        <div class="res-links">
-          <a class="res-link-btn" href="https://cmanzano-stack.github.io/RoadmapGo/" target="_blank">Abrir herramienta →</a>
-          <a class="res-link-btn manual" href="https://drive.google.com/file/d/1j6oaLokGfKXZdJXQQdsjMn0HGdIP91Wf/view?usp=drive_link" target="_blank">Manual disponible</a>
-        </div>
-      </div>
-
-      <div class="res-card">
+        <div class="res-link">cmanzano-stack.github.io/RoadmapGo →</div>
+      </a>
+      <a class="res-card" href="https://cmanzano-stack.github.io/presentacionfuerza/" target="_blank">
         <div class="res-icon">📊</div>
         <div class="res-label">Generador</div>
         <div class="res-name">Presentación Apprecio Beat</div>
         <div class="res-desc">Genera la presentación D14, D30 y D90 personalizada por cliente en minutos.</div>
-        <div class="res-links">
-          <a class="res-link-btn" href="https://n8n.openip.cl/form/eef71d4d-eb09-41ad-9ac4-5f571aa0a91c" target="_blank">Abrir herramienta →</a>
-          <a class="res-link-btn manual" href="https://drive.google.com/file/d/1ojmZK_tNbJFUjOYce0J0ywmeD3sZ0amL/view?usp=drive_link" target="_blank">Manual disponible</a>
-        </div>
-      </div>
-
-      <div class="res-card">
+        <div class="res-link">cmanzano-stack.github.io/presentacionfuerza →</div>
+      </a>
+      <a class="res-card" href="https://cmanzano-stack.github.io/calculadoraclientes/" target="_blank">
         <div class="res-icon">🧮</div>
         <div class="res-label">Herramienta</div>
         <div class="res-name">Calculadora de Incentivos</div>
         <div class="res-desc">Calcula el impacto económico del programa. Úsala en reunión para anclar el valor con números reales.</div>
-        <div class="res-links">
-          <a class="res-link-btn" href="https://cmanzano-stack.github.io/calculadoraclientes/" target="_blank">Abrir herramienta →</a>
-          <a class="res-link-btn manual" href="https://drive.google.com/file/d/1H1c2V-00TlCgWrtAfufxiiwLqnxwwFGu/view?usp=drive_link" target="_blank">Manual disponible</a>
-        </div>
-      </div>
-
-      <div class="res-card">
+        <div class="res-link">cmanzano-stack.github.io/calculadoraclientes →</div>
+      </a>
+      <a class="res-card" href="https://cmanzano-stack.github.io/AccionesApprecioBeat/" target="_blank">
         <div class="res-icon">⚡</div>
         <div class="res-label">Generador</div>
         <div class="res-name">Generador de Acciones Apprecio Beat</div>
         <div class="res-desc">Genera acciones concretas para cada etapa según el perfil del cliente.</div>
-        <div class="res-links">
-          <a class="res-link-btn" href="https://cmanzano-stack.github.io/AccionesApprecioBeat/" target="_blank">Abrir herramienta →</a>
-          <a class="res-link-btn manual" href="https://drive.google.com/file/d/1blfdYBcRQ4YCnLkPyVQk3z-x3vDbtKmv/view?usp=drive_link" target="_blank">Manual disponible</a>
-        </div>
-      </div>
-
+        <div class="res-link">cmanzano-stack.github.io/AccionesApprecioBeat →</div>
+      </a>
     </div>
   </div>
 </div>
 
-<!-- S10 NPS Y CSAT -->
+<!-- S10 PRÓXIMOS PASOS -->
 <div class="slide" data-i="10">
-  <div class="orn tr"><div class="sq" style="background:var(--teal)"></div><div class="sq" style="background:var(--lav)"></div></div>
-  <div class="inner">
-    <div class="lbl anim d1">Medición de experiencia</div>
-    <div class="ttl anim d2">Cómo escuchamos <span>al cliente</span> durante el proceso.</div>
-    <div class="tg anim d3" style="margin-bottom:14px;">
-      <div class="tc teal">
-        <h4>NPS · Net Promoter Score</h4>
-        <p>Mide la lealtad del cliente hacia Apprecio. Se aplica en momentos clave del ciclo para saber si recomendaría la plataforma. Nos da una señal de largo plazo sobre la relación.</p>
-      </div>
-      <div class="tc lav">
-        <h4>CSAT · Customer Satisfaction</h4>
-        <p>Mide la satisfacción puntual después de una interacción específica, como una reunión de check-in o una instancia de soporte. Nos dice cómo estuvo ese momento concreto.</p>
-      </div>
-    </div>
-    <div class="anim d4" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
-      <div style="background:#fafafa;border-left:3px solid #ddd;border-radius:10px;padding:12px 16px;">
-        <div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#aaa;margin-bottom:5px;">¿Para qué sirve esto al equipo comercial?</div>
-        <p style="font-size:12px;font-weight:500;color:#555;line-height:1.6;">Las mediciones las coordina Diana y el equipo de CX. Ustedes van a recibir los resultados de sus clientes para saber cómo está la relación en cada etapa del onboarding, antes de que un problema escale.</p>
-      </div>
-    </div>
-    <div class="cbox anim d5">
-      <span class="ctag">A TENER EN CUENTA</span>
-      <p>Las mediciones son <span>continuas a lo largo del onboarding</span>. Si el resultado de un cliente muestra una señal negativa, el equipo de CX lo comparte con el KAM para que pueda actuar antes de que el problema escale.</p>
-    </div>
-  </div>
-</div>
-
-<!-- S11 PRÓXIMOS PASOS -->
-<div class="slide" data-i="11">
   <div class="orn tl"><div style="display:flex"><div class="sq" style="background:var(--red)"></div><div class="sq" style="background:var(--lav)"></div></div></div>
   <div class="orn br"><div style="display:flex"><div class="sq" style="background:var(--teal)"></div><div class="sq" style="background:var(--teal)"></div></div></div>
   <div class="inner">
     <div class="lbl anim d1">Próximos pasos</div>
     <div class="ttl anim d2">El camino al <span>lanzamiento.</span></div>
     <div class="anim d3" style="display:flex;flex-direction:column;gap:9px;margin-bottom:16px;">
+
       <div class="pp-item done">
         <div class="pp-dot"></div>
         <div class="pp-tag">Capacitación 1</div>
         <div class="pp-title">Producto · Assets · Primera ola</div>
         <div class="pp-badge">Completada ✅</div>
       </div>
+
       <div class="pp-item done">
         <div class="pp-dot"></div>
         <div class="pp-tag">Capacitación 2</div>
         <div class="pp-title">¿Cómo lo vendemos?</div>
         <div class="pp-badge">Completada ✅</div>
       </div>
+
       <div class="pp-item active-now">
         <div class="pp-dot"></div>
         <div class="pp-tag">Capacitación 3 · Hoy</div>
         <div class="pp-title">Onboarding Beat · D14, D30 y D90</div>
         <div class="pp-badge">En curso ●</div>
       </div>
+
       <div class="pp-item pending">
         <div class="pp-dot"></div>
         <div class="pp-tag">Capacitación 4</div>
         <div class="pp-title">Lanzamiento interno de la plataforma</div>
         <div class="pp-badge">Próximamente</div>
       </div>
+
     </div>
     <div class="anim d4" style="background:var(--pink);border-radius:10px;padding:13px 17px;font-size:12px;font-weight:500;color:#555;line-height:1.6;border-left:3px solid var(--red);">
       En la <strong>Capacitación 4</strong> seremos partícipes del lanzamiento de la plataforma de forma interna, viendo la usabilidad en primera persona. Será nuestra primera experiencia como usuarios de Apprecio Beat.
@@ -638,301 +534,23 @@ body{font-family:'Montserrat',sans-serif;position:fixed;top:0;left:0;width:100vw
 <div id="dots"></div>
 <div id="ct"></div>
 
-<!-- ZOOM -->
-<div id="zoom-ctrl">
-  <button class="zoom-btn" onclick="zoomOut()">−</button>
-  <span id="zoom-val">100%</span>
-  <button class="zoom-btn" onclick="zoomIn()">+</button>
-</div>
-
-<!-- AGENDA MINI PANEL -->
-<div id="agenda-panel">
-  <div class="ap-item" data-slide="0"><div class="ap-dot"></div><span class="ap-num">00</span><span class="ap-label">Portada</span></div>
-  <div class="ap-item" data-slide="1"><div class="ap-dot"></div><span class="ap-num">01</span><span class="ap-label">Agenda</span></div>
-  <div class="ap-item" data-slide="2"><div class="ap-dot"></div><span class="ap-num">02</span><span class="ap-label">El problema real</span></div>
-  <div class="ap-item" data-slide="3"><div class="ap-dot"></div><span class="ap-num">03</span><span class="ap-label">El mecanismo</span></div>
-  <div class="ap-item" data-slide="4"><div class="ap-dot"></div><span class="ap-num">04</span><span class="ap-label">Metodología</span></div>
-  <div class="ap-item" data-slide="5"><div class="ap-dot"></div><span class="ap-num">05</span><span class="ap-label">D14</span></div>
-  <div class="ap-item" data-slide="6"><div class="ap-dot"></div><span class="ap-num">06</span><span class="ap-label">D30</span></div>
-  <div class="ap-item" data-slide="7"><div class="ap-dot"></div><span class="ap-num">07</span><span class="ap-label">D90</span></div>
-  <div class="ap-item" data-slide="8"><div class="ap-dot"></div><span class="ap-num">08</span><span class="ap-label">Preguntas frecuentes</span></div>
-  <div class="ap-item" data-slide="9"><div class="ap-dot"></div><span class="ap-num">09</span><span class="ap-label">Recursos</span></div>
-  <div class="ap-item" data-slide="10"><div class="ap-dot"></div><span class="ap-num">10</span><span class="ap-label">NPS y CSAT</span></div>
-  <div class="ap-item" data-slide="11"><div class="ap-dot"></div><span class="ap-num">11</span><span class="ap-label">Próximos pasos</span></div>
-</div>
-
-<!-- QUIZ BUTTON -->
-<button id="quiz-open-btn" onclick="openQuiz()" style="position:fixed;top:16px;right:64px;z-index:200;background:var(--red);border:none;border-radius:20px;padding:6px 16px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:#fff;cursor:pointer;display:flex;align-items:center;gap:7px;transition:opacity .2s;">
-  ✏️ Cuestionario
-</button>
-
-<!-- QUIZ MODAL -->
-<div id="quiz-overlay">
-  <div id="quiz-box">
-    <button id="quiz-close" onclick="closeQuiz()">✕</button>
-    <div class="quiz-header">
-      <div class="quiz-eyebrow">Post-capacitación</div>
-      <div class="quiz-title">¿Qué tan claro quedó<br>el onboarding Beat?</div>
-    </div>
-    <div class="quiz-prog" id="quiz-prog"></div>
-
-    <!-- Q1 -->
-    <div class="quiz-q active" data-q="0">
-      <div class="quiz-q-num">Pregunta 1 de 5</div>
-      <div class="quiz-q-text">¿Cuál es el objetivo principal del check-in en D14?</div>
-      <div class="quiz-options">
-        <button class="quiz-opt" data-correct="false">Revisar los KPIs del cliente y presentar un informe.</button>
-        <button class="quiz-opt" data-correct="true">Validar que el arranque ocurrió y que el manager está involucrado.</button>
-        <button class="quiz-opt" data-correct="false">Configurar los módulos de entrenamiento de la plataforma.</button>
-        <button class="quiz-opt" data-correct="false">Presentar el comparativo de actividad frente a otros clientes.</button>
-      </div>
-    </div>
-
-    <!-- Q2 -->
-    <div class="quiz-q" data-q="1">
-      <div class="quiz-q-num">Pregunta 2 de 5</div>
-      <div class="quiz-q-text">Si al D30 el grupo activo siempre es el mismo, ¿qué indica eso?</div>
-      <div class="quiz-options">
-        <button class="quiz-opt" data-correct="false">Que el programa está funcionando bien con los early adopters.</button>
-        <button class="quiz-opt" data-correct="false">Que el cliente necesita más presupuesto para incentivos.</button>
-        <button class="quiz-opt" data-correct="true">Que la plataforma no se expandió dentro del equipo y hay que actuar.</button>
-        <button class="quiz-opt" data-correct="false">Que es normal y se corrige solo al llegar al D90.</button>
-      </div>
-    </div>
-
-    <!-- Q3 -->
-    <div class="quiz-q" data-q="2">
-      <div class="quiz-q-num">Pregunta 3 de 5</div>
-      <div class="quiz-q-text">¿Qué diferencia al NPS del CSAT en el contexto del onboarding?</div>
-      <div class="quiz-options">
-        <button class="quiz-opt" data-correct="false">El NPS lo aplica el KAM, el CSAT lo aplica el cliente directamente.</button>
-        <button class="quiz-opt" data-correct="true">El NPS mide lealtad de largo plazo, el CSAT mide satisfacción en una interacción puntual.</button>
-        <button class="quiz-opt" data-correct="false">Son lo mismo pero con distintos nombres según la industria.</button>
-        <button class="quiz-opt" data-correct="false">El CSAT se aplica solo al D90, el NPS en cada check-in.</button>
-      </div>
-    </div>
-
-    <!-- Q4 -->
-    <div class="quiz-q" data-q="3">
-      <div class="quiz-q-num">Pregunta 4 de 5</div>
-      <div class="quiz-q-text">¿Qué genera la "barrera de salida" que mencionamos en D90?</div>
-      <div class="quiz-options">
-        <button class="quiz-opt" data-correct="false">La firma de un contrato de permanencia con el cliente.</button>
-        <button class="quiz-opt" data-correct="false">La integración técnica de Beat con el sistema del cliente.</button>
-        <button class="quiz-opt" data-correct="true">El XP acumulado, los niveles alcanzados y los reconocimientos recibidos por el equipo.</button>
-        <button class="quiz-opt" data-correct="false">El número de módulos de entrenamiento completados en la plataforma.</button>
-      </div>
-    </div>
-
-    <!-- Q5 -->
-    <div class="quiz-q" data-q="4">
-      <div class="quiz-q-num">Pregunta 5 de 5</div>
-      <div class="quiz-q-text">Cuando un cliente pregunta "¿cómo sé que esto está funcionando?", ¿cuál es la respuesta correcta?</div>
-      <div class="quiz-options">
-        <button class="quiz-opt" data-correct="false">Mostrarle los KPIs de otros clientes similares como referencia.</button>
-        <button class="quiz-opt" data-correct="false">Explicarle que los resultados se ven recién al D90.</button>
-        <button class="quiz-opt" data-correct="false">Enviarle un reporte semanal con métricas de actividad.</button>
-        <button class="quiz-opt" data-correct="true">Pedirle que él defina qué tendría que ver en 90 días para sentir que valió la pena.</button>
-      </div>
-    </div>
-
-    <!-- RESULTADO -->
-    <div id="quiz-result">
-      <div class="result-score" id="result-score"></div>
-      <div class="result-label" id="result-label"></div>
-      <div class="result-sub" id="result-sub"></div>
-      <div class="result-breakdown" id="result-breakdown"></div>
-      <button class="quiz-btn primary" onclick="resetQuiz()" style="margin-top:8px;align-self:center;">Volver a intentar</button>
-    </div>
-
-    <div class="quiz-nav" id="quiz-nav">
-      <button class="quiz-btn secondary" id="quiz-prev" onclick="quizPrev()" disabled>← Anterior</button>
-      <button class="quiz-btn primary" id="quiz-next" onclick="quizNext()" disabled>Siguiente →</button>
-    </div>
-  </div>
-</div>
-
 <script>
-// ── SLIDES ──
-const T=12;let c=0,busy=false;
+const T=11;let c=0,busy=false;
 const sl=document.querySelectorAll('.slide');
 const de=document.getElementById('dots');
 const bar=document.getElementById('bar');
 const ctr=document.getElementById('ct');
 const hb=document.getElementById('home');
 for(let i=0;i<T;i++){const d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.onclick=()=>goTo(i);de.appendChild(d);}
-
-const AGENDA_SLIDE = 1;
-
-function upd(){
-  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===c));
-  bar.style.width=((c+1)/T*100)+'%';
-  ctr.textContent=(c+1)+' / '+T;
-  hb.classList.toggle('on',c>1);
-  // agenda panel: visible en todas menos portada y agenda misma
-  const ap = document.getElementById('agenda-panel');
-  ap.classList.toggle('visible', c > 1);
-  // marcar item activo
-  document.querySelectorAll('.ap-item').forEach(item=>{
-    item.classList.toggle('ap-active', parseInt(item.dataset.slide)===c);
-  });
-}
-
-function goTo(idx){
-  if(busy||idx===c||idx<0||idx>=T)return;
-  busy=true;
-  const pv=sl[c],nx=sl[idx],dir=idx>c?1:-1;
-  pv.classList.remove('active');
-  pv.classList.add('exit');
-  nx.style.cssText='opacity:0;transform:translateX('+(dir*60)+'px)';
-  nx.classList.add('active');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    nx.style.cssText='opacity:1;transform:translateX(0);transition:opacity .42s ease,transform .42s ease';
-  }));
-  setTimeout(()=>{pv.classList.remove('exit');pv.style.cssText='';busy=false;},450);
-  const prev=c;
-  c=idx;
-  upd();
-  // si venimos de una slide de contenido (no agenda, no portada), volvemos a agenda brevemente
-  if(prev > AGENDA_SLIDE && idx > AGENDA_SLIDE && prev !== idx){
-    // no hacer nada extra, el panel lateral hace el trabajo
-  }
-}
-
+function upd(){document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===c));bar.style.width=((c+1)/T*100)+'%';ctr.textContent=(c+1)+' / '+T;hb.classList.toggle('on',c>1);}
+function goTo(idx){if(busy||idx===c||idx<0||idx>=T)return;busy=true;const pv=sl[c],nx=sl[idx],dir=idx>c?1:-1;pv.classList.remove('active');pv.classList.add('exit');nx.style.cssText='opacity:0;transform:translateX('+(dir*60)+'px)';nx.classList.add('active');requestAnimationFrame(()=>requestAnimationFrame(()=>{nx.style.cssText='opacity:1;transform:translateX(0);transition:opacity .42s ease,transform .42s ease';}));setTimeout(()=>{pv.classList.remove('exit');pv.style.cssText='';busy=false;},450);c=idx;upd();}
 function changeSlide(d){goTo(c+d);}
-document.addEventListener('keydown',e=>{
-  if(e.key==='ArrowRight'||e.key==='ArrowDown')changeSlide(1);
-  if(e.key==='ArrowLeft'||e.key==='ArrowUp')changeSlide(-1);
-});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown')changeSlide(1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')changeSlide(-1);});
 let tx=0;
 document.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)changeSlide(dx<0?1:-1);});
-
-// agenda panel click
-document.querySelectorAll('.ap-item').forEach(item=>{
-  item.addEventListener('click',()=>goTo(parseInt(item.dataset.slide)));
-});
-
 sl[0].classList.add('active');upd();
-
-// ── ZOOM ──
-let zoom=1;
-const zoomStep=0.1, zoomMin=0.6, zoomMax=1.6;
-const zoomVal=document.getElementById('zoom-val');
-function applyZoom(){
-  document.getElementById('slides').style.transform=`scale(${zoom})`;
-  document.getElementById('slides').style.transformOrigin='center center';
-  zoomVal.textContent=Math.round(zoom*100)+'%';
-}
-function zoomIn(){if(zoom<zoomMax){zoom=Math.min(zoomMax,+(zoom+zoomStep).toFixed(1));applyZoom();}}
-function zoomOut(){if(zoom>zoomMin){zoom=Math.max(zoomMin,+(zoom-zoomStep).toFixed(1));applyZoom();}}
-
-// ── QUIZ ──
-const questions = document.querySelectorAll('.quiz-q');
-const progBars = document.getElementById('quiz-prog');
-let qCurrent = 0;
-const answers = new Array(5).fill(null);
-const correctAnswers = [];
-
-// build progress bars
-questions.forEach((_,i)=>{
-  const b=document.createElement('div');
-  b.className='quiz-prog-bar';
-  progBars.appendChild(b);
-});
-
-function updateProgBars(){
-  document.querySelectorAll('.quiz-prog-bar').forEach((b,i)=>{
-    b.className='quiz-prog-bar'+(i<qCurrent?' done':i===qCurrent?' active':'');
-  });
-}
-
-function quizRender(){
-  questions.forEach((q,i)=>q.classList.toggle('active',i===qCurrent));
-  document.getElementById('quiz-prev').disabled = qCurrent===0;
-  const nextBtn = document.getElementById('quiz-next');
-  const isLast = qCurrent===questions.length-1;
-  nextBtn.textContent = isLast ? 'Ver resultado →' : 'Siguiente →';
-  nextBtn.disabled = answers[qCurrent]===null;
-  updateProgBars();
-  // restore selected state
-  const opts = questions[qCurrent].querySelectorAll('.quiz-opt');
-  opts.forEach((o,i)=>{
-    o.classList.toggle('selected', answers[qCurrent]===i);
-  });
-}
-
-// option click
-document.querySelectorAll('.quiz-q').forEach((q,qi)=>{
-  q.querySelectorAll('.quiz-opt').forEach((opt,oi)=>{
-    opt.addEventListener('click',()=>{
-      answers[qi]=oi;
-      q.querySelectorAll('.quiz-opt').forEach((o,i)=>o.classList.toggle('selected',i===oi));
-      document.getElementById('quiz-next').disabled=false;
-    });
-  });
-});
-
-function quizNext(){
-  if(qCurrent < questions.length-1){
-    qCurrent++;
-    quizRender();
-  } else {
-    showResult();
-  }
-}
-
-function quizPrev(){
-  if(qCurrent>0){qCurrent--;quizRender();}
-}
-
-function showResult(){
-  document.querySelectorAll('.quiz-q').forEach(q=>q.classList.remove('active'));
-  document.getElementById('quiz-nav').style.display='none';
-  const result = document.getElementById('quiz-result');
-  result.classList.add('show');
-
-  let score=0;
-  const qData=[
-    {text:'¿Cuál es el objetivo principal del check-in en D14?', correct:1},
-    {text:'Si al D30 el grupo activo siempre es el mismo...', correct:2},
-    {text:'¿Qué diferencia al NPS del CSAT?', correct:1},
-    {text:'¿Qué genera la barrera de salida en D90?', correct:2},
-    {text:'Cuando el cliente pregunta "¿cómo sé que funciona?"...', correct:3},
-  ];
-
-  const breakdown = document.getElementById('result-breakdown');
-  breakdown.innerHTML='';
-
-  qData.forEach((q,i)=>{
-    const opts = questions[i].querySelectorAll('.quiz-opt');
-    const isCorrect = answers[i]===q.correct;
-    if(isCorrect) score++;
-    const div=document.createElement('div');
-    div.className='rb-item '+(isCorrect?'correct':'wrong');
-    div.innerHTML=`<span class="rb-icon">${isCorrect?'✅':'❌'}</span><div><strong>${q.text}</strong><br>${isCorrect?'Correcto':'Respuesta correcta: '+opts[q.correct].textContent.trim()}</div>`;
-    breakdown.appendChild(div);
-  });
-
-  document.getElementById('result-score').textContent=score+'/5';
-  const labels=['Hay que repasar la capacitación 💪','Buen arranque, reforzá los detalles','Muy bien, vas por buen camino 👏','¡Perfecto! Tenés todo claro ⭐'];
-  const idx = score<=1?0:score<=2?1:score<=3?2:3;
-  document.getElementById('result-label').textContent=labels[idx];
-  document.getElementById('result-sub').textContent='Revisá el desglose para ver qué puntos vale la pena releer antes del primer check-in con un cliente.';
-}
-
-function resetQuiz(){
-  qCurrent=0;
-  answers.fill(null);
-  document.getElementById('quiz-result').classList.remove('show');
-  document.getElementById('quiz-nav').style.display='flex';
-  quizRender();
-  document.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('selected'));
-}
-
-function openQuiz(){document.getElementById('quiz-overlay').classList.add('open');quizRender();}
-function closeQuiz(){document.getElementById('quiz-overlay').classList.remove('open');}
-document.getElementById('quiz-overlay').addEventListener('click',e=>{if(e.target===document.getElementById('quiz-overlay'))closeQuiz();});
 </script>
+
 </body>
 </html>
